@@ -1,0 +1,305 @@
+{
+  "note": "Manuell belegte Teilstichprobe aus den öffentlichen TVmaze-Titel-/Staffel-/Episodenseiten. Keine API-Antwort. Nur zwei Staffeln mit vollständiger Folge-für-Folge-Stichprobe; leere Episodenarrays bedeuten nicht null Episoden. Fehlende episodeOrder bleiben null. TVmaze (CC BY-SA), https://www.tvmaze.com/api#licensing. Keine Bilder, Texte, Streaming- oder Sprachdaten.",
+  "observation": {
+    "source": "tvmaze",
+    "origin": "manual-web-observation",
+    "checkedOn": "2026-12-23",
+    "shows": [
+      {
+        "sourceId": 69956,
+        "title": "Frieren: Beyond Journey's End",
+        "year": 2023,
+        "animeCandidate": true,
+        "aliases": [],
+        "seasons": [
+          {
+            "sourceId": 154707,
+            "number": 1,
+            "name": null,
+            "total": 28,
+            "episodes": []
+          },
+          {
+            "sourceId": 191260,
+            "number": 2,
+            "name": "Sōsō no Frieren",
+            "total": 10,
+            "episodes": [
+              {
+                "sourceId": 3449494,
+                "sourceSeason": 2,
+                "number": 1,
+                "kind": "regular",
+                "airdate": "2026-01-16"
+              },
+              {
+                "sourceId": 3526004,
+                "sourceSeason": 2,
+                "number": 2,
+                "kind": "regular",
+                "airdate": "2026-01-23"
+              },
+              {
+                "sourceId": 3526005,
+                "sourceSeason": 2,
+                "number": 3,
+                "kind": "regular",
+                "airdate": "2026-01-30"
+              },
+              {
+                "sourceId": 3526006,
+                "sourceSeason": 2,
+                "number": 4,
+                "kind": "regular",
+                "airdate": "2026-02-06"
+              },
+              {
+                "sourceId": 3526007,
+                "sourceSeason": 2,
+                "number": 5,
+                "kind": "regular",
+                "airdate": "2026-02-13"
+              },
+              {
+                "sourceId": 3526008,
+                "sourceSeason": 2,
+                "number": 6,
+                "kind": "regular",
+                "airdate": "2026-02-27"
+              },
+              {
+                "sourceId": 3526009,
+                "sourceSeason": 2,
+                "number": 7,
+                "kind": "regular",
+                "airdate": "2026-03-06"
+              },
+              {
+                "sourceId": 3526010,
+                "sourceSeason": 2,
+                "number": 8,
+                "kind": "regular",
+                "airdate": "2026-03-13"
+              },
+              {
+                "sourceId": 3526011,
+                "sourceSeason": 2,
+                "number": 9,
+                "kind": "regular",
+                "airdate": "2026-03-20"
+              },
+              {
+                "sourceId": 3526012,
+                "sourceSeason": 2,
+                "number": 10,
+                "kind": "regular",
+                "airdate": "2026-03-27"
+              }
+            ]
+          },
+          {
+            "sourceId": 199382,
+            "number": 3,
+            "name": "Golden Land Arc",
+            "total": null,
+            "episodes": []
+          }
+        ]
+      },
+      {
+        "sourceId": 1440,
+        "title": "Tokyo Ghoul",
+        "year": 2014,
+        "animeCandidate": true,
+        "aliases": [],
+        "seasons": [
+          {
+            "sourceId": 5638,
+            "number": 1,
+            "name": null,
+            "total": null,
+            "episodes": []
+          },
+          {
+            "sourceId": 5639,
+            "number": 2,
+            "name": "Tokyo Ghoul √A",
+            "total": 12,
+            "episodes": [
+              {
+                "sourceId": 129617,
+                "sourceSeason": 2,
+                "number": 1,
+                "kind": "regular",
+                "airdate": "2015-01-08"
+              },
+              {
+                "sourceId": 129618,
+                "sourceSeason": 2,
+                "number": 2,
+                "kind": "regular",
+                "airdate": "2015-01-15"
+              },
+              {
+                "sourceId": 129619,
+                "sourceSeason": 2,
+                "number": 3,
+                "kind": "regular",
+                "airdate": "2015-01-22"
+              },
+              {
+                "sourceId": 129620,
+                "sourceSeason": 2,
+                "number": 4,
+                "kind": "regular",
+                "airdate": "2015-01-29"
+              },
+              {
+                "sourceId": 129621,
+                "sourceSeason": 2,
+                "number": 5,
+                "kind": "regular",
+                "airdate": "2015-02-05"
+              },
+              {
+                "sourceId": 129622,
+                "sourceSeason": 2,
+                "number": 6,
+                "kind": "regular",
+                "airdate": "2015-02-12"
+              },
+              {
+                "sourceId": 129623,
+                "sourceSeason": 2,
+                "number": 7,
+                "kind": "regular",
+                "airdate": "2015-02-19"
+              },
+              {
+                "sourceId": 129624,
+                "sourceSeason": 2,
+                "number": 8,
+                "kind": "regular",
+                "airdate": "2015-02-26"
+              },
+              {
+                "sourceId": 129625,
+                "sourceSeason": 2,
+                "number": 9,
+                "kind": "regular",
+                "airdate": "2015-03-05"
+              },
+              {
+                "sourceId": 129626,
+                "sourceSeason": 2,
+                "number": 10,
+                "kind": "regular",
+                "airdate": "2015-03-12"
+              },
+              {
+                "sourceId": 129627,
+                "sourceSeason": 2,
+                "number": 11,
+                "kind": "regular",
+                "airdate": "2015-03-19"
+              },
+              {
+                "sourceId": 129628,
+                "sourceSeason": 2,
+                "number": 12,
+                "kind": "regular",
+                "airdate": "2015-03-26"
+              }
+            ]
+          },
+          {
+            "sourceId": 77279,
+            "number": 3,
+            "name": "Tokyo Ghoul:re",
+            "total": null,
+            "episodes": []
+          },
+          {
+            "sourceId": 88821,
+            "number": 4,
+            "name": null,
+            "total": null,
+            "episodes": []
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "shows": [
+      {
+        "sourceId": 69956,
+        "workId": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+        "aliases": [
+          "Sousou no Frieren",
+          "Frieren"
+        ],
+        "seasons": [
+          {
+            "sourceId": 154707,
+            "number": 1,
+            "unitId": "unit:31a53cb0-1246-4de6-b501-4d258b06b168",
+            "release": "unknown",
+            "aliases": []
+          },
+          {
+            "sourceId": 191260,
+            "number": 2,
+            "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+            "release": "complete",
+            "aliases": []
+          },
+          {
+            "sourceId": 199382,
+            "number": 3,
+            "unitId": "unit:1c9c95b1-94b2-4bbe-bfdb-3b6e1efdc1f8",
+            "release": "upcoming",
+            "aliases": []
+          }
+        ]
+      },
+      {
+        "sourceId": 1440,
+        "workId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+        "aliases": [],
+        "seasons": [
+          {
+            "sourceId": 5638,
+            "number": 1,
+            "unitId": "unit:89f4c581-8c6a-428c-9b7d-2639d65eff8d",
+            "release": "unknown",
+            "aliases": []
+          },
+          {
+            "sourceId": 5639,
+            "number": 2,
+            "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+            "release": "complete",
+            "aliases": [
+              "Tokyo Ghoul Root A"
+            ]
+          },
+          {
+            "sourceId": 77279,
+            "number": 3,
+            "unitId": "unit:994a453b-0d27-440e-bcaa-1def552a4c78",
+            "release": "unknown",
+            "aliases": []
+          },
+          {
+            "sourceId": 88821,
+            "number": 4,
+            "unitId": "unit:659d75b5-3ebd-4e82-9008-4ad219b16b9e",
+            "release": "unknown",
+            "aliases": []
+          }
+        ]
+      }
+    ]
+  }
+}

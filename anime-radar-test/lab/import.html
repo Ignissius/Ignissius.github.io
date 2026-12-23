@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Iggy's Anime Radar · Live-Import</title>
+  <link rel="stylesheet" href="../style.css?v=0.1.1"><link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./import.css"><script type="module" src="./import.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner lab-top"><a class="brand" href="../#catalog"><span class="brand-icon" aria-hidden="true">◉</span><span>IGGY'S <b>ANIME RADAR</b></span></a><a class="secondary back" href="./">← Quellentest</a></div></header>
+  <main class="lab import-lab">
+    <div class="lab-intro">
+      <div><h1>Katalog. <em>Live-Import.</em></h1><p>Abgleich der geprüften Serien Frieren und Tokyo Ghoul mit echten API-Antworten.</p></div>
+      <div class="connection"><span id="connection-dot" class="dot"></span><div><strong id="connection-text">Nicht abgefragt</strong><small id="request-count">0 API-Anfragen</small></div></div>
+    </div>
+    <div class="lab-info"><strong>Sichere Vorschau.</strong> Es werden keine persönlichen Listen gelesen oder geändert. Neue Einträge und Konflikte bleiben im Testlabor.</div>
+    <section class="search-panel">
+      <div class="import-controls">
+        <div><h2>Geprüfte Stichprobe</h2><p class="meta">2 Serien · 7 bekannte Staffeln · bis zu 13 API-Anfragen</p></div>
+        <button id="run-import" class="primary" type="button">Live-Import testen</button>
+      </div>
+      <p class="lab-privacy">Der Abruf startet erst auf Klick und dauert je nach Verbindung einige Sekunden. Nur Quellen-IDs werden an TVmaze gesendet. Kein API-Key, kein Konto.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite" class="lab-status">Bereit. Starte den Test, um aktuelle Daten zu laden.</p>
+    <section id="report" class="lab-panel" aria-labelledby="report-title">
+      <div class="panel-top import-controls"><h2 id="report-title">Importbericht</h2><button id="download" type="button" class="secondary" disabled>JSON-Bericht speichern</button></div>
+      <div id="report-body"><p class="placeholder">Noch kein Live-Import ausgeführt.</p></div>
+    </section>
+    <div class="lab-source"><strong>Datenquelle:</strong> <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (Attribution / ShareAlike) ↗</a>
+      <p>Der Bericht enthält nur die öffentliche Quellenstichprobe, die Katalogvorschau und Prüfhinweise. Keine persönlichen Daten. Sendedaten sind kein Nachweis regionaler Streaming-Verfügbarkeit oder Sprachfassungen.</p>
+    </div>
+  </main>
+  <footer><span>Iggy's Anime Radar · Import-Labor</span><span>Öffentlicher Test · Keine Änderungen an persönlichen Listen.</span></footer>
+</body></html>

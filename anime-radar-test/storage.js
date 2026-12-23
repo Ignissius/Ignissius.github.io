@@ -1,0 +1,7 @@
+import {emptyState,validateBackup} from './model.js';
+const DB='iggys-anime-radar-web-test', STORE='state', KEY='personal-v1';
+function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE);};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Datenbank wird von einem anderen Fenster blockiert.'));});}
+export async function read(){const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get(KEY);r.onsuccess=()=>{try{resolve(r.result?validateBackup(r.result):emptyState());}catch(e){reject(e);}};r.onerror=()=>reject(r.error);});}finally{db.close();}}
+let queue=Promise.resolve();
+export function save(state){const snapshot=structuredClone(state);const operation=queue.catch(()=>{}).then(async()=>{const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(snapshot,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error??Error('Speichern abgebrochen'));});}finally{db.close();}});queue=operation;return operation;}
+export function exportBackup(state){const file=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=`Anime_Radar_Test_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Iggy's Anime Radar · API-Test</title>
+  <link rel="stylesheet" href="../style.css?v=0.1.1"><link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner lab-top"><a class="brand" href="../#catalog"><span class="brand-icon" aria-hidden="true">◉</span><span>IGGY'S <b>ANIME RADAR</b></span></a><a class="secondary back" href="../#catalog">← Zum Katalog</a></div></header>
+  <main class="lab">
+    <div class="lab-intro">
+      <div><p class="lab-kicker">ÖFFENTLICHE TESTVORSCHAU</p><h1>Anime-Katalog. <em>Quellentest.</em></h1><p>Suche direkt bei TVmaze, prüfe Alternativtitel und öffne einzelne Staffeln. Dieser Test verändert keine deiner Listen.</p></div>
+      <div class="connection"><span id="connection-dot" class="dot"></span><div><strong id="connection-text">Nicht abgefragt</strong><small id="request-count">0 API-Anfragen</small></div></div>
+    </div>
+    <div class="lab-info"><strong>Quellen statt Vermutungen.</strong> Sendetermine sind keine Bestätigung der Streaming-Verfügbarkeit in Deutschland. Sprachfassungen bleiben unbekannt. Es werden keine Beispielantworten eingesetzt.</div>
+    <section class="search-panel" aria-label="Katalogimport" style="margin-bottom:18px"><div class="lab-search" style="align-items:center;justify-content:space-between"><div><strong>Live-Import der geprüften Stichprobe</strong><p class="meta">Frieren und Tokyo Ghoul automatisch abgleichen und Testbericht speichern.</p></div><a class="secondary" href="./import.html">Zum Live-Import →</a></div></section>
+    <section class="search-panel" aria-label="TVmaze-Suche">
+      <form id="search-form"><label for="query">Anime-Titel</label><div class="lab-search"><input type="search" id="query" name="query" placeholder="z. B. Frieren, Tokyo Ghoul, Aa! Megami-sama!" required minlength="2" maxlength="120"><button class="primary" id="search-button" type="submit">TVmaze durchsuchen</button></div></form>
+      <div class="suggestions" aria-label="Testfälle"><span>Schnelltest:</span><button type="button" class="secondary" data-query="Frieren">Frieren</button><button type="button" class="secondary" data-query="Tokyo Ghoul">Tokyo Ghoul</button><button type="button" class="secondary" data-query="Eureka Seven">Eureka Seven</button><button type="button" class="secondary" data-query="Ah! My Goddess">Ah! My Goddess</button><button type="button" class="secondary" data-query="My Dress-Up Darling">My Dress-Up Darling</button><button type="button" class="secondary" data-query="Bleach">Bleach</button></div>
+      <p class="lab-privacy">Nur dein Suchbegriff wird direkt an TVmaze gesendet. Keine Kontodaten oder Watchlist, kein API-Key.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite" class="lab-status">Wähle einen Testtitel oder suche nach einem eigenen Titel.</p>
+    <div class="lab-workspace">
+      <section class="lab-panel" aria-labelledby="results-title"><div class="panel-top"><h2 id="results-title">Suchergebnisse</h2><span id="hit-count" class="meta">—</span></div><div id="matches"><p class="placeholder">Noch keine Suche gestartet.</p></div></section>
+      <section class="lab-panel detail" aria-labelledby="detail-title"><div class="panel-top"><h2 id="detail-title">Serien &amp; Staffeln</h2></div><div id="detail"><p class="placeholder">Wähle einen Treffer aus. Hier erscheinen die Daten der Serie sowie ihre Staffeln und IDs.</p></div><div id="episodes"></div></section>
+    </div>
+    <div class="lab-source"><strong>Datenquelle:</strong> <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (Attribution / ShareAlike) ↗</a><p>Die Vorschau speichert keine Katalogdaten dauerhaft. Keine Cover, Filme oder OVAs in diesem Test. Treffer können auch Realverfilmungen oder nichtjapanische Serien enthalten.</p></div>
+  </main>
+  <footer><span>Iggy's Anime Radar · API-Labor 0.1</span><span>Öffentlicher Test · Persönliche Listen bleiben unverändert.</span></footer>
+</body></html>

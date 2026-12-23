@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "id": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+      "title": "Frieren: Beyond Journey's End",
+      "aliases": [
+        "Sousou no Frieren",
+        "Frieren"
+      ],
+      "kind": "anime",
+      "year": 2023,
+      "related": []
+    },
+    {
+      "id": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "title": "Tokyo Ghoul",
+      "aliases": [],
+      "kind": "anime",
+      "year": 2014,
+      "related": []
+    }
+  ],
+  "units": [
+    {
+      "id": "unit:31a53cb0-1246-4de6-b501-4d258b06b168",
+      "workId": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": 28,
+      "release": "unknown"
+    },
+    {
+      "id": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "workId": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+      "title": "Staffel 2 – Sōsō no Frieren",
+      "aliases": [
+        "Sōsō no Frieren"
+      ],
+      "format": "series",
+      "total": 10,
+      "release": "complete"
+    },
+    {
+      "id": "unit:1c9c95b1-94b2-4bbe-bfdb-3b6e1efdc1f8",
+      "workId": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+      "title": "Staffel 3 – Golden Land Arc",
+      "aliases": [
+        "Golden Land Arc"
+      ],
+      "format": "series",
+      "total": null,
+      "release": "upcoming"
+    },
+    {
+      "id": "unit:89f4c581-8c6a-428c-9b7d-2639d65eff8d",
+      "workId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "unknown"
+    },
+    {
+      "id": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "workId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "title": "Staffel 2 – Tokyo Ghoul √A",
+      "aliases": [
+        "Tokyo Ghoul √A",
+        "Tokyo Ghoul Root A"
+      ],
+      "format": "series",
+      "total": 12,
+      "release": "complete"
+    },
+    {
+      "id": "unit:994a453b-0d27-440e-bcaa-1def552a4c78",
+      "workId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "title": "Staffel 3 – Tokyo Ghoul:re",
+      "aliases": [
+        "Tokyo Ghoul:re"
+      ],
+      "format": "series",
+      "total": null,
+      "release": "unknown"
+    },
+    {
+      "id": "unit:659d75b5-3ebd-4e82-9008-4ad219b16b9e",
+      "workId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "title": "Staffel 4",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "unknown"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep:6502590e-dfb8-44b3-9892-c3db0251c1e2",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2026-01-16"
+    },
+    {
+      "id": "ep:da48f70d-2a2e-4191-b710-f2adf4adecfd",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2026-01-23"
+    },
+    {
+      "id": "ep:f43a9dab-f8a8-4cb2-b70a-3772177e28e3",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2026-01-30"
+    },
+    {
+      "id": "ep:031003e3-b7ce-46c0-bb70-199633efdbe5",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2026-02-06"
+    },
+    {
+      "id": "ep:da760a49-af23-473d-a675-d0b5b8689f47",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2026-02-13"
+    },
+    {
+      "id": "ep:44091c71-4d3c-480d-b99b-d793798a89e3",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2026-02-27"
+    },
+    {
+      "id": "ep:d35925df-da8e-4c1d-8aab-7ca2bc46e303",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2026-03-06"
+    },
+    {
+      "id": "ep:74163273-693f-4fc7-98b1-6e0ce1188ccb",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2026-03-13"
+    },
+    {
+      "id": "ep:e696bdb3-b1a3-4d2a-8218-d0f38eb8f54f",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2026-03-20"
+    },
+    {
+      "id": "ep:80bc4bee-7c89-4c50-a5b6-05c8beab2bcc",
+      "unitId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2026-03-27"
+    },
+    {
+      "id": "ep:b0beb553-2900-4cea-b46d-27fa2fb3fd1b",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2015-01-08"
+    },
+    {
+      "id": "ep:1d77d1a1-dbe4-4e41-b4f0-e68b5bb51d85",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2015-01-15"
+    },
+    {
+      "id": "ep:f10249f6-b143-46a8-87d3-f2e655bd7000",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2015-01-22"
+    },
+    {
+      "id": "ep:8f4d8010-84bb-405c-be86-abc6853caa3d",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2015-01-29"
+    },
+    {
+      "id": "ep:0ac76211-a456-4400-aa30-080e1e54550b",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2015-02-05"
+    },
+    {
+      "id": "ep:156b3783-66e9-44a4-9171-49a83965188f",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2015-02-12"
+    },
+    {
+      "id": "ep:a11daa15-a732-4894-8be0-9c2a8275e5da",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2015-02-19"
+    },
+    {
+      "id": "ep:47d678a4-99a1-4c84-9ee0-329a739117bb",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2015-02-26"
+    },
+    {
+      "id": "ep:2d7a1016-5c56-49c5-bad8-394d4dc3289d",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2015-03-05"
+    },
+    {
+      "id": "ep:263ea3be-5eba-451f-8380-4222985e8395",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2015-03-12"
+    },
+    {
+      "id": "ep:22a4f0a0-73f1-4672-90c4-3908179266f7",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2015-03-19"
+    },
+    {
+      "id": "ep:de855ed9-063c-4cf5-8d27-2e0fc8717e22",
+      "unitId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2015-03-26"
+    }
+  ],
+  "mappings": [
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "69956",
+      "entity": "work",
+      "targetId": "work:6e82f6b2-718d-407d-9a9f-c715acaec528",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/69956 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "154707",
+      "entity": "unit",
+      "targetId": "unit:31a53cb0-1246-4de6-b501-4d258b06b168",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/154707 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "191260",
+      "entity": "unit",
+      "targetId": "unit:5113409c-f5c1-4eb8-a22a-bc241b9ff433",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/191260 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3449494",
+      "entity": "episode",
+      "targetId": "ep:6502590e-dfb8-44b3-9892-c3db0251c1e2",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3449494 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526004",
+      "entity": "episode",
+      "targetId": "ep:da48f70d-2a2e-4191-b710-f2adf4adecfd",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526004 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526005",
+      "entity": "episode",
+      "targetId": "ep:f43a9dab-f8a8-4cb2-b70a-3772177e28e3",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526005 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526006",
+      "entity": "episode",
+      "targetId": "ep:031003e3-b7ce-46c0-bb70-199633efdbe5",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526006 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526007",
+      "entity": "episode",
+      "targetId": "ep:da760a49-af23-473d-a675-d0b5b8689f47",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526007 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526008",
+      "entity": "episode",
+      "targetId": "ep:44091c71-4d3c-480d-b99b-d793798a89e3",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526008 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526009",
+      "entity": "episode",
+      "targetId": "ep:d35925df-da8e-4c1d-8aab-7ca2bc46e303",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526009 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526010",
+      "entity": "episode",
+      "targetId": "ep:74163273-693f-4fc7-98b1-6e0ce1188ccb",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526010 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526011",
+      "entity": "episode",
+      "targetId": "ep:e696bdb3-b1a3-4d2a-8218-d0f38eb8f54f",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526011 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3526012",
+      "entity": "episode",
+      "targetId": "ep:80bc4bee-7c89-4c50-a5b6-05c8beab2bcc",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3526012 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "199382",
+      "entity": "unit",
+      "targetId": "unit:1c9c95b1-94b2-4bbe-bfdb-3b6e1efdc1f8",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/199382 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "1440",
+      "entity": "work",
+      "targetId": "work:b42dad1d-c69c-4e5a-b681-e056faa111e8",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/1440 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "5638",
+      "entity": "unit",
+      "targetId": "unit:89f4c581-8c6a-428c-9b7d-2639d65eff8d",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/5638 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "5639",
+      "entity": "unit",
+      "targetId": "unit:afd2d31c-6e26-42e9-b60b-51d27e9f5735",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/5639 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129617",
+      "entity": "episode",
+      "targetId": "ep:b0beb553-2900-4cea-b46d-27fa2fb3fd1b",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129617 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129618",
+      "entity": "episode",
+      "targetId": "ep:1d77d1a1-dbe4-4e41-b4f0-e68b5bb51d85",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129618 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129619",
+      "entity": "episode",
+      "targetId": "ep:f10249f6-b143-46a8-87d3-f2e655bd7000",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129619 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129620",
+      "entity": "episode",
+      "targetId": "ep:8f4d8010-84bb-405c-be86-abc6853caa3d",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129620 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129621",
+      "entity": "episode",
+      "targetId": "ep:0ac76211-a456-4400-aa30-080e1e54550b",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129621 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129622",
+      "entity": "episode",
+      "targetId": "ep:156b3783-66e9-44a4-9171-49a83965188f",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129622 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129623",
+      "entity": "episode",
+      "targetId": "ep:a11daa15-a732-4894-8be0-9c2a8275e5da",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129623 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129624",
+      "entity": "episode",
+      "targetId": "ep:47d678a4-99a1-4c84-9ee0-329a739117bb",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129624 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129625",
+      "entity": "episode",
+      "targetId": "ep:2d7a1016-5c56-49c5-bad8-394d4dc3289d",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129625 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129626",
+      "entity": "episode",
+      "targetId": "ep:263ea3be-5eba-451f-8380-4222985e8395",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129626 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129627",
+      "entity": "episode",
+      "targetId": "ep:22a4f0a0-73f1-4672-90c4-3908179266f7",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129627 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "129628",
+      "entity": "episode",
+      "targetId": "ep:de855ed9-063c-4cf5-8d27-2e0fc8717e22",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/129628 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "77279",
+      "entity": "unit",
+      "targetId": "unit:994a453b-0d27-440e-bcaa-1def552a4c78",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/77279 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "88821",
+      "entity": "unit",
+      "targetId": "unit:659d75b5-3ebd-4e82-9008-4ad219b16b9e",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/88821 (manual-web-observation)",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "offers": [],
+  "languageProofs": [],
+  "provenance": {
+    "source": "tvmaze",
+    "license": "CC BY-SA",
+    "attribution": "TVmaze",
+    "licenseUrl": "https://www.tvmaze.com/api#licensing",
+    "origin": "manual-web-observation",
+    "checkedOn": "2026-12-23",
+    "previewOnly": true
+  }
+}
