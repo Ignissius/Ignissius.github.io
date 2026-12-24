@@ -1,10 +1,11 @@
+import {normalizeHeaderMode} from './core/header-themes.js';
 export const VERSION = 2;
 export const emptyCatalogPersonal=()=>({schema:1,units:{},ignoredWorks:[]});
 export const LANGS = [['jp','JP Original'],['deSub','GER SUB'],['deDub','GER DUB'],['enSub','ENG SUB'],['enDub','ENG DUB']];
 export const STATES = ['watch','seen','ignored'];
 export const TYPES = {series:'Serie',movie:'Film',ova:'OVA'};
 export const RELEASE = {airing:'Laufend',complete:'Abgeschlossen',upcoming:'Angekündigt',unknown:'Unbekannt'};
-export const emptyState = () => ({version:VERSION, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list'}});
+export const emptyState = () => ({version:VERSION, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list', headerMode:'calendar'}});
 export const normalize = s => String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nonneg = x => Number.isSafeInteger(x)&&x>=0&&x<=100000;
 export const validTotal = x => x===null||(nonneg(x)&&x>0);
@@ -34,13 +35,13 @@ export function validateBackup(input){
   }
  }
  const s=input.settings??{},defaults=emptyState().settings;
- return {version:VERSION,personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list'}};
+ return {version:VERSION,personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list',headerMode:normalizeHeaderMode(s.headerMode)}};
 }
 const isCatalog=title=>title?.source==='catalog';
 const savedCatalog=(state,id)=>Object.hasOwn(state.catalogPersonal.units,id)?state.catalogPersonal.units[id]:{status:null,watched:[]};
 export function personalFor(state,title){
  if(isCatalog(title)){
-  const p=savedCatalog(state,title.id),ids=new Set(p.watched);
+  const p=savedCatalog(state,title.id);if(!p.watched.length)return {status:p.status,watched:[],unmapped:0};const ids=new Set(p.watched);
   return {status:p.status,watched:title.episodes.filter(e=>ids.has(e.id)).map(e=>e.number),unmapped:p.watched.filter(id=>!title.episodes.some(e=>e.id===id)).length};
  }
  const id=typeof title==='string'?title:title?.id;
@@ -80,13 +81,14 @@ export function restoreTitle(state,title){
  const p=personalFor(state,title);
  if(p.watched.length)setWatched(state,title,p.watched);else changeStatus(state,title,null);
 }
-export function watchPhase(state,title){const p=personalFor(state,title);if(p.watched.length)return 'watching';const available=title.progress?.[state.settings.language];return title.total!==null&&available!==null&&available!==undefined&&available>=title.total?'ready':title.release==='complete'&&available===null?'unknown':'waiting';}
-export function titleMatches(a,q){const words=normalize(q).split(' ').filter(Boolean);const hay=normalize([a.title,a.season,...a.aliases].join(' '));return words.every(w=>hay.includes(w));}
+export function watchPhase(state,title){const p=personalFor(state,title);if(p.watched.length)return 'watching';const available=title.progress?.[state.settings.language];return title.total!==null&&available!==null&&available!==undefined&&available>=title.total?'ready':(title.release==='complete'||title.release==='unknown')&&available==null?'unknown':'waiting';}
+export function titleMatches(a,q){const words=normalize(q).split(' ').filter(Boolean);const hay=normalize([a.title,a.season,a.year,...a.aliases].join(' '));return words.every(w=>hay.includes(w));}
 export function visibleTitles(catalog,state,view,q='',type='all',release='all'){
  const eligible=catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'||(view==='radar'?!s&&(isCatalog(a)?a.radarEligible:['airing','upcoming','complete'].includes(a.release)):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&(type==='all'||a.type===type)&&(release==='all'||a.release===release);});
  const query=normalize(q),exact=a=>[a.title,a.season,...a.aliases].some(x=>normalize(x)===query);
  const realExact=query&&catalog.some(a=>isCatalog(a)&&exact(a));
- return eligible.filter(a=>isCatalog(a)&&realExact?exact(a):titleMatches(a,q));
+ const baseTitle=query&&catalog.some(a=>isCatalog(a)&&normalize(a.title)===query);
+ return eligible.filter(a=>isCatalog(a)&&realExact&&!baseTitle?exact(a):titleMatches(a,q));
 }
 export function seriesToggle(state,seriesId,canonical=false){
  const target=canonical?state.catalogPersonal:state,key=canonical?'ignoredWorks':'ignoredSeries';

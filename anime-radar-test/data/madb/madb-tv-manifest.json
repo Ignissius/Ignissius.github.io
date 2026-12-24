@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "madb",
+  "version": "1.2.23",
+  "releaseDate": "2026-12-18",
+  "terms": "https://github.com/mediaarts-db/dataset#12-データセットの権利",
+  "releaseUrl": "https://github.com/mediaarts-db/dataset/releases/tag/1.2.23",
+  "inputHashes": {
+    "207": "329af44cd6ae30650d5302a15a96cacc812ae55b3a3b63686066e37e054b8129",
+    "201": "07c4531178df0aeb64a66377aa25b37701b2cb196e6f14368373e130b777f084"
+  },
+  "stats": {
+    "unknownTotal": 4274,
+    "ambiguousSequence": 681,
+    "dateConflict": 116,
+    "mappedToTVmaze": 2,
+    "accepted": 1103,
+    "episodes": 28259
+  },
+  "parts": [
+    {
+      "file": "madb-tv-0.json",
+      "entries": 262,
+      "episodes": 6876
+    },
+    {
+      "file": "madb-tv-1.json",
+      "entries": 281,
+      "episodes": 7066
+    },
+    {
+      "file": "madb-tv-2.json",
+      "entries": 283,
+      "episodes": 7141
+    },
+    {
+      "file": "madb-tv-3.json",
+      "entries": 277,
+      "episodes": 7176
+    }
+  ]
+}
