@@ -1,9 +1,10 @@
-export const VERSION = 1;
+export const VERSION = 2;
+export const emptyCatalogPersonal=()=>({schema:1,units:{},ignoredWorks:[]});
 export const LANGS = [['jp','JP Original'],['deSub','GER SUB'],['deDub','GER DUB'],['enSub','ENG SUB'],['enDub','ENG DUB']];
 export const STATES = ['watch','seen','ignored'];
 export const TYPES = {series:'Serie',movie:'Film',ova:'OVA'};
 export const RELEASE = {airing:'Laufend',complete:'Abgeschlossen',upcoming:'Angekündigt',unknown:'Unbekannt'};
-export const emptyState = () => ({version:VERSION, personal:{}, ignoredSeries:[], manual:[], settings:{demo:true, country:'DE', language:'deDub', reducedMotion:false, layout:'list'}});
+export const emptyState = () => ({version:VERSION, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list'}});
 export const normalize = s => String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nonneg = x => Number.isSafeInteger(x)&&x>=0&&x<=100000;
 export const validTotal = x => x===null||(nonneg(x)&&x>0);
@@ -17,27 +18,77 @@ export function validateTitle(x){
  return {id:x.id,seriesId:x.seriesId,title:str(x.title),season:str(x.season),aliases:(Array.isArray(x.aliases)?x.aliases:[]).map(a=>str(a)).filter(Boolean).slice(0,40),type:x.type,total:x.total,release:x.release,progress,providers:(Array.isArray(x.providers)?x.providers:[]).map(p=>({name:str(p?.name,80),url:safeUrl(p?.url),country:p?.country==='AT'?'AT':'DE'})).filter(p=>p.name&&p.url).slice(0,20),source:'manual',description:str(x.description,500)};
 }
 export function validateBackup(input){
- if(!input||input.version!==VERSION||!input.personal||typeof input.personal!=='object'||Array.isArray(input.personal)||!Array.isArray(input.manual)||!Array.isArray(input.ignoredSeries))throw Error('Diese Datei ist keine kompatible Radar-Sicherung.');
+ if(!input||![1,VERSION].includes(input.version)||!input.personal||typeof input.personal!=='object'||Array.isArray(input.personal)||!Array.isArray(input.manual)||!Array.isArray(input.ignoredSeries))throw Error('Diese Datei ist keine kompatible Radar-Sicherung.');
  const manual=input.manual.map(validateTitle), ids=new Set();
  for(const a of manual){if(!a.id.startsWith('local:')||ids.has(a.id))throw Error('Doppelte oder ungültige lokale ID.');ids.add(a.id);}
  const personal={};for(const [id,p] of Object.entries(input.personal)){if(!idOk(id)||!p||!STATES.includes(p.status)||!Array.isArray(p.watched)||p.watched.some(n=>!nonneg(n)||n===0))throw Error('Ungültiger persönlicher Eintrag.');personal[id]={status:p.status,watched:cleanEpisodes(p.watched,manual.find(a=>a.id===id)?.total??null)};}
  if(input.ignoredSeries.some(id=>!idOk(id)))throw Error('Ungültige Serien-ID.');
+ const catalogPersonal=emptyCatalogPersonal();
+ if(input.version===VERSION){
+  const c=input.catalogPersonal;
+  if(!c||c.schema!==1||!c.units||typeof c.units!=='object'||Array.isArray(c.units)||!Array.isArray(c.ignoredWorks)||c.ignoredWorks.some(id=>!idOk(id)))throw Error('Ungültige Katalog-Sicherung.');
+  catalogPersonal.ignoredWorks=[...new Set(c.ignoredWorks)];
+  for(const [id,p] of Object.entries(c.units)){
+   if(!idOk(id)||!p||![null,...STATES].includes(p.status)||!Array.isArray(p.watched)||p.watched.some(e=>!idOk(e)))throw Error('Ungültiger Katalog-Sehstand.');
+   catalogPersonal.units[id]={status:p.status,watched:[...new Set(p.watched)]};
+  }
+ }
  const s=input.settings??{},defaults=emptyState().settings;
- return {version:VERSION,personal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list'}};
+ return {version:VERSION,personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list'}};
 }
-export const personalFor = (state,id) => state.personal[id]??{status:null,watched:[]};
-export const effectiveStatus=(state,title)=>state.ignoredSeries.includes(title.seriesId)?'ignored':personalFor(state,title.id).status;
+const isCatalog=title=>title?.source==='catalog';
+const savedCatalog=(state,id)=>Object.hasOwn(state.catalogPersonal.units,id)?state.catalogPersonal.units[id]:{status:null,watched:[]};
+export function personalFor(state,title){
+ if(isCatalog(title)){
+  const p=savedCatalog(state,title.id),ids=new Set(p.watched);
+  return {status:p.status,watched:title.episodes.filter(e=>ids.has(e.id)).map(e=>e.number),unmapped:p.watched.filter(id=>!title.episodes.some(e=>e.id===id)).length};
+ }
+ const id=typeof title==='string'?title:title?.id;
+ return Object.hasOwn(state.personal,id)?state.personal[id]:{status:null,watched:[]};
+}
+export const seriesIgnored=(state,title)=>(isCatalog(title)?state.catalogPersonal.ignoredWorks:state.ignoredSeries).includes(title.seriesId);
+export const effectiveStatus=(state,title)=>seriesIgnored(state,title)?'ignored':personalFor(state,title).status;
 export function changeStatus(state,title,status){
+ if(status!==null&&!STATES.includes(status))throw Error('Unbekannter Status');
+ if(isCatalog(title)){
+  if(status===null){delete state.catalogPersonal.units[title.id];return;}
+  const previous=savedCatalog(state,title.id);
+  const watched=status==='seen'?[...new Set([...previous.watched,...title.episodes.map(e=>e.id)])]:previous.watched;
+  state.catalogPersonal.units[title.id]={status,watched};return;
+ }
  if(status===null){delete state.personal[title.id];return;}
- if(!STATES.includes(status))throw Error('Unbekannter Status');
- const previous=personalFor(state,title.id);
+ const previous=personalFor(state,title);
  const watched=status==='seen'&&title.total!==null?Array.from({length:title.total},(_,i)=>i+1):cleanEpisodes(previous.watched,title.total);
  state.personal[title.id]={status,watched};
 }
-export function setWatched(state,title,episodes){const watched=cleanEpisodes(episodes,title.total);state.personal[title.id]={status:title.total!==null&&watched.length===title.total?'seen':'watch',watched};}
-export function watchPhase(state,title){const p=personalFor(state,title.id);if(p.watched.length)return 'watching';const available=title.progress?.[state.settings.language];return title.total!==null&&available!==null&&available!==undefined&&available>=title.total?'ready':title.release==='complete'&&available===null?'unknown':'waiting';}
+export function setWatched(state,title,episodes){
+ const watched=cleanEpisodes(episodes,title.total);
+ if(isCatalog(title)){
+  const known=new Set(title.episodes.map(e=>e.id)),selected=new Set(watched);
+  const ids=[...savedCatalog(state,title.id).watched.filter(id=>!known.has(id)),...title.episodes.filter(e=>selected.has(e.number)).map(e=>e.id)];
+  const complete=title.total!==null&&title.episodes.length===title.total&&title.episodes.every(e=>selected.has(e.number));
+  state.catalogPersonal.units[title.id]={status:complete?'seen':'watch',watched:ids};return;
+ }
+ state.personal[title.id]={status:title.total!==null&&watched.length===title.total?'seen':'watch',watched};
+}
+export function restoreTitle(state,title){
+ if(isCatalog(title)){
+  const p=savedCatalog(state,title.id);
+  const complete=title.total!==null&&title.episodes.length===title.total&&title.episodes.every(e=>p.watched.includes(e.id));
+  state.catalogPersonal.units[title.id]={status:complete?'seen':p.watched.length?'watch':null,watched:p.watched};return;
+ }
+ const p=personalFor(state,title);
+ if(p.watched.length)setWatched(state,title,p.watched);else changeStatus(state,title,null);
+}
+export function watchPhase(state,title){const p=personalFor(state,title);if(p.watched.length)return 'watching';const available=title.progress?.[state.settings.language];return title.total!==null&&available!==null&&available!==undefined&&available>=title.total?'ready':title.release==='complete'&&available===null?'unknown':'waiting';}
 export function titleMatches(a,q){const words=normalize(q).split(' ').filter(Boolean);const hay=normalize([a.title,a.season,...a.aliases].join(' '));return words.every(w=>hay.includes(w));}
 export function visibleTitles(catalog,state,view,q='',type='all',release='all'){
- return catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'||(view==='radar'?!s&&['airing','upcoming','complete'].includes(a.release):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&titleMatches(a,q)&&(type==='all'||a.type===type)&&(release==='all'||a.release===release);});
+ const eligible=catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'||(view==='radar'?!s&&(isCatalog(a)?a.radarEligible:['airing','upcoming','complete'].includes(a.release)):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&(type==='all'||a.type===type)&&(release==='all'||a.release===release);});
+ const query=normalize(q),exact=a=>[a.title,a.season,...a.aliases].some(x=>normalize(x)===query);
+ const realExact=query&&catalog.some(a=>isCatalog(a)&&exact(a));
+ return eligible.filter(a=>isCatalog(a)&&realExact?exact(a):titleMatches(a,q));
 }
-export function seriesToggle(state,seriesId){if(state.ignoredSeries.includes(seriesId))state.ignoredSeries=state.ignoredSeries.filter(x=>x!==seriesId);else state.ignoredSeries.push(seriesId);}
+export function seriesToggle(state,seriesId,canonical=false){
+ const target=canonical?state.catalogPersonal:state,key=canonical?'ignoredWorks':'ignoredSeries';
+ if(target[key].includes(seriesId))target[key]=target[key].filter(x=>x!==seriesId);else target[key].push(seriesId);
+}

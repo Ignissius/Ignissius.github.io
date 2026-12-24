@@ -45,15 +45,25 @@ export function previewTVmazeImport(observation,review,previous=emptyCatalog(),n
     const plan=seenPlan.find(x=>x.sourceId===show.sourceId);
     if(!plan || show.animeCandidate!==true){pending('unapproved-show','show',show.sourceId);continue;}
     observed.add('show:'+show.sourceId);
+    // A provider's show-level AKA list may include names of just one sequel.
+    // Once a reviewer supplies alias scopes, only approved work aliases are
+    // admitted; unreviewed new aliases stay in the observation for review.
+    const scoped=Array.isArray(plan.aliasScopes);
+    const scopes=new Map((plan.aliasScopes??[]).map(a=>[a.alias,a.seasons]));
+    const workAliases=distinct([...(show.aliases??[]).filter(a=>!scoped||(plan.workAliases??[]).includes(a)),...(plan.aliases??[])]);
+    if(scoped)for(const alias of show.aliases??[]){
+      if(!(plan.workAliases??[]).includes(alias)&&!scopes.has(alias))
+        pending('unreviewed-alias','show',show.sourceId,{alias});
+    }
     let work=existing('show',show.sourceId,'work',plan.workId);
     if(!work){
-      work={id:plan.workId,title:show.title,aliases:distinct([...(show.aliases??[]),...(plan.aliases??[])]),
+      work={id:plan.workId,title:show.title,aliases:workAliases,
         kind:'anime',year:show.year??null,related:[]};
       insert('work',work);add('show',show.sourceId,'work',work.id);
     }else{
       if(work.title!==show.title)pending('changed-title','show',show.sourceId,{previous:work.title,observed:show.title});
       if(work.year!==show.year && show.year!==null)pending('changed-year','show',show.sourceId);
-      work.aliases=distinct([...work.aliases,...(show.aliases??[]),...(plan.aliases??[])]);
+      work.aliases=distinct([...work.aliases.filter(a=>!scopes.has(a)),...workAliases]);
     }
     const reviewedSeasons=unique(plan.seasons,'review season');
     for(const s of unique(show.seasons,'season')){
@@ -63,13 +73,15 @@ export function previewTVmazeImport(observation,review,previous=emptyCatalog(),n
       let unit=existing('season',s.sourceId,'unit',sp.unitId);
       if(unit && unit.workId!==work.id)fail('Season moved to different work');
       const title='Staffel '+s.number+(s.name?' – '+s.name:'');
+      const reviewedAliases=distinct([s.name,...(sp.aliases??[]),...[...scopes].filter(([,ids])=>ids.includes(s.sourceId)).map(([alias])=>alias)]);
       if(!unit){
-        unit={id:sp.unitId,workId:work.id,title,aliases:distinct([s.name,...(sp.aliases??[])]),
+        unit={id:sp.unitId,workId:work.id,title,aliases:reviewedAliases,
           format:'series',total:s.total,release:sp.release??'unknown'};
         insert('unit',unit);add('season',s.sourceId,'unit',unit.id);
       }else{
         if(unit.total!==s.total)pending('changed-total','season',s.sourceId,{previous:unit.total,observed:s.total});
         if(unit.title!==title)pending('changed-title','season',s.sourceId,{previous:unit.title,observed:title});
+        if(scoped)unit.aliases=distinct([...unit.aliases,...reviewedAliases]);
       }
       for(const e of unique(s.episodes,'episode')){
         observed.add('episode:'+e.sourceId);

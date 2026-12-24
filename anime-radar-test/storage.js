@@ -1,4 +1,4 @@
-import {emptyState,validateBackup} from './model.js';
+import {emptyState,validateBackup} from './model.js?v=0.2.0';
 const DB='iggys-anime-radar-web-test', STORE='state', KEY='personal-v1';
 function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE);};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Datenbank wird von einem anderen Fenster blockiert.'));});}
 export async function read(){const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get(KEY);r.onsuccess=()=>{try{resolve(r.result?validateBackup(r.result):emptyState());}catch(e){reject(e);}};r.onerror=()=>reject(r.error);});}finally{db.close();}}

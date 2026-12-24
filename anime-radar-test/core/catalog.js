@@ -108,12 +108,24 @@ export function resolveSource(catalog,source,resource,externalId) {
 }
 // Search yields candidates, never a mapping. A shared alias can return multiple works.
 export function searchCandidates(catalog,query,{format='all',includeLiveAction=false}={}) {
-  const tokens = normalize(query).split(' ').filter(Boolean);
-  return catalog.data.units.filter(u => {
+  const q=normalize(query), tokens=q.split(' ').filter(Boolean);
+  const eligible=catalog.data.units.filter(u=>{
+    const w=catalog.idx.work.get(u.workId);
+    return (includeLiveAction || w.kind==='anime') && (format==='all' || u.format===format);
+  });
+  // An exact reviewed title or alias is narrower than a substring hit
+  // (e.g. Root A must not match every season merely because "Staffel" has an A).
+  if(q){
+    const exact=eligible.filter(u=>{
+      const w=catalog.idx.work.get(u.workId);
+      return [w.title,...w.aliases,u.title,...u.aliases].some(a=>normalize(a)===q);
+    });
+    if(exact.length)return exact;
+  }
+  return eligible.filter(u=>{
     const w=catalog.idx.work.get(u.workId);
     const hay=normalize([w.title,...w.aliases,u.title,...u.aliases].join(' '));
-    return (includeLiveAction || w.kind==='anime') && (format==='all' || u.format===format) &&
-      tokens.every(t => hay.includes(t));
+    return tokens.every(t=>hay.includes(t));
   });
 }
 export function airing(catalog,unitId,on) {

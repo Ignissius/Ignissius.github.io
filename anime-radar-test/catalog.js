@@ -10,4 +10,4 @@ export const DEMO = [
  sample('lanternova','lantern','Das Laternen-Café','Winter-Special',['Lantern Café Special'],'ova',2,'complete',{jp:2,deSub:2},'Zwei ruhige Winterabende im Café.',2),
  sample('ember','ember','Ember Academy','Staffel 1',['Akademie der Glut'],'series',null,'airing',{jp:3,deSub:2},'Die Akademie für Feuer- und Sternenmagie.',5),
 ];
-export const getCatalog=state=>[...(state.settings.demo?DEMO:[]),...state.manual];
+export const getCatalog=(state,live=[])=>[...live,...(state.settings.demo?DEMO:[]),...state.manual];
