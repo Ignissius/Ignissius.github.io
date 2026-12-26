@@ -51,20 +51,23 @@
 .toolbar #provider-filter,.toolbar #language-filter {min-width:0;flex:1 1 155px;max-width:100%}
 
 
-/* Visible only during a genuine, slow catalog load. Never blocks navigation. */
+/* Original full-screen intro: only during the initial page startup. */
 .catalog-loading[hidden], #loading-cat[hidden] { display:none; }
 .catalog-loading { position:fixed; z-index:12; inset:0; display:grid; place-items:center;
-  padding:16px; background:#14171c85; backdrop-filter:blur(3px); pointer-events:none; }
-.loading-card { display:grid; justify-items:center; gap:12px; padding:24px;
-  max-width:min(330px,100%); background:#20242ce8; border:1px solid #444d5c;
-  box-shadow:0 12px 50px #0006; border-radius:20px; color:var(--text); }
-.loading-card img { width:min(220px,58vw); height:min(220px,58vw); object-fit:contain; }
+  padding:16px; background:radial-gradient(ellipse at center,#252334 0%,#181b20 52%,#14171c 100%);
+  opacity:1; transition:opacity .22s ease-out; touch-action:none; }
+.catalog-loading[data-phase="leaving"] { opacity:0; pointer-events:none; }
+html:has(.catalog-loading:not([hidden]):not([data-phase="leaving"])) { overflow:hidden; }
+.loading-card { display:grid; justify-items:center; gap:14px; padding:16px;
+  max-width:min(330px,100%); color:var(--text); text-align:center; }
+.loading-card img { width:min(220px,58vw,42vh); height:min(220px,58vw,42vh); object-fit:contain; filter:drop-shadow(0 10px 24px #0005); }
 .loading-card p { font-size:14px; font-weight:650; }
-.loading-track { width:180px; max-width:100%; overflow:hidden; background:#343b49; height:4px; border-radius:4px; }
+.loading-track { width:156px; max-width:100%; overflow:hidden; background:#343b49; height:3px; border-radius:4px; }
 .loading-track span { display:block; height:100%; width:35%; background:var(--accent); border-radius:4px;
   animation:radar-loading 1.4s ease-in-out infinite alternate; }
 @keyframes radar-loading { from {transform:translateX(-20%)} to {transform:translateX(205%)} }
-@media(prefers-reduced-motion:reduce) { .loading-track span {animation:none; width:100%;opacity:.6;} }
+@media(prefers-reduced-motion:reduce) { .catalog-loading{transition:none;} .loading-track span {animation:none; width:100%;opacity:.6;} }
+.reduced .catalog-loading {transition:none;}
 .reduced .loading-track span {animation:none; width:100%;opacity:.6;}
 
 
