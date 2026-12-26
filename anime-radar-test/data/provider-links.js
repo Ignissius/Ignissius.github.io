@@ -21,6 +21,39 @@ export const providerPages=Object.freeze([
   ...[['176460',13],['203712',13],['203713',14],['202637',10]].map(([id,listed])=>unit('80375',id,'Disney+',disney,{listed})),
   unit('63237','205153','Aniverse',sword,{host:'Prime Video',listed:12,caution:'Die deutschsprachige Seite meldet alle Folgen verfügbar; eine anderssprachige Ansicht meldet einzelne Videos nicht verfügbar. Land und Sprachfassungen bitte prüfen.'}),
   unit('63237','205153','ADN',sword,{host:'Prime Video',listed:12,caution:'Die deutschsprachige Seite meldet alle Folgen verfügbar; eine anderssprachige Ansicht meldet einzelne Videos nicht verfügbar. Land und Sprachfassungen bitte prüfen.'}),
+  // Additional reviewed public pages. Restrict series-level declarations to the
+  // checked season when the page lists only that season; do not imply sequel coverage.
+  work('53689','Crunchyroll',crunchy+'series/G3KHEVMN1/tokyo-revengers',{seasonIds:['120669'],audio:['ja','de','en'],subtitles:['de','en'],caution:'Eine andere öffentliche Ansicht meldet die Videos als nicht verfügbar. Region und Abspielbarkeit bitte prüfen.'}),
+  work('53689','Disney+','https://www.disneyplus.com/de-de/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189',{caution:'Die Seite nennt drei Staffeln, TVmaze vier. Die Zuordnung zu einzelnen Staffeln ist nicht bestätigt.'}),
+  work('55377','Crunchyroll',crunchy+'series/G24H1N334/the-detective-is-already-dead',{seasonIds:['124159'],audio:['ja','de','en'],subtitles:['de','en']}),
+  work('63065','Crunchyroll',crunchy+'series/G5PHNMWWN/the-prince-of-tennis-ii-u-17-world-cup',{seasonIds:['140656'],audio:['ja','en'],subtitles:['de','en']}),
+  work('69696','Crunchyroll',crunchy+'series/GEXH3W207/a-returners-magic-should-be-special',{seasonIds:['154270'],audio:['ja','en'],subtitles:['de','en']}),
+  work('73598','Crunchyroll',crunchy+'series/G5PHNM935/sasaki-and-peeps',{seasonIds:['161954'],audio:['ja','en'],subtitles:['de','en'],caution:'Eine andere öffentliche Ansicht meldet die Videos als nicht verfügbar. Region und Abspielbarkeit bitte prüfen.'}),
+  work('74619','Disney+','https://www.disneyplus.com/de-de/browse/entity-ac689bea-f955-4d95-8693-7b87b5a309cb'),
+  work('90251','Netflix','https://www.netflix.com/de/title/82031882'),
+  // Explicit episode pages, cross-checked against the TVmaze season/episode and
+  // title/arc. No inference from series-level tracks or intervening episodes.
+  episode('53689','120669','2035646','https://www.crunchyroll.com/watch/G7PU4WGJW/reborn',['ja','de','en'],['de','en']),
+  episode('55377','124159','2108714',crunchy+'watch/G14U4MNN4/attention-passengers-is-there-a-detective-on-board--commence-adolescent-romantic-comedy',['ja','de','en'],[]),
+  episode('55377','124159','2113629',crunchy+'watch/G4VUQ2N27/those-dizzying-three-years-i-spent-with-you',['ja','de','en'],[]),
+  episode('55377','205154','3725608','https://www.crunchyroll.com/watch/GE00389819ENUS/to-see-you-once-more',['ja','en'],['de','en']),
+  episode('61375','137143','2305695',crunchy+'watch/G50UZ7Z4Z/first-touch',['ja','de','en'],['de','en']),
+  episode('61375','137143','2362893',crunchy+'watch/G8WUNZ3Z3/from-now',['ja','de','en'],['de','en']),
+  episode('61375','198942','3781038',crunchy+'watch/GE00384110JAJP/a-thinking-reed',['ja','de','en'],['de','en']),
+  episode('61375','198942','3781047','https://www.crunchyroll.com/watch/GE00384119JAJP/an-egoists-prospects',['ja'],['de','en']),
+  episode('63065','176464','3035296',crunchy+'watch/GMKUE9578/bluebird',['ja','en'],['de','en']),
+  // Crunchyroll groups the Final Member Selection Match as S5, TVmaze as S3.
+  // Distinct arc title, episode title, ordinal and JP date match.
+  episode('63065','206679','3777048','https://www.crunchyroll.com/watch/GE00385657JAJP/a-decision-named-doubles',['ja'],['de','en']),
+  episode('63065','206679','3777052','https://www.crunchyroll.com/watch/GE00385661ENUS/unwavering-desire',['ja','en'],['de','en']),
+  episode('69696','154270','2658032','https://www.crunchyroll.com/watch/G14U49DM9/destruction',['ja','en'],['en']),
+  // Provider numbers the finale E24 continuously, TVmaze uses S2 E12.
+  episode('69696','162278','3783382','https://www.crunchyroll.com/watch/GE00384072ENUS/imperial-sword-royal-guard',['ja','en'],['de','en']),
+  episode('73598','161954','2719831',crunchy+'watch/GK9U3KGX9/real-life-and-fantasy',['ja','en'],['de','en']),
+  episode('73598','161954','2734627',crunchy+'watch/GJWU20WV1/real-life-fantasy-and-the-fourth-world',['ja','en'],['de','en']),
+  episode('73598','205815','3758182','https://www.crunchyroll.com/watch/GE00328088ENUS/mother-and-child',['ja','en'],['de','en']),
+  episode('73598','205815','3783232','https://www.crunchyroll.com/watch/GE00328091ENUS/death-games-and-demons',['ja','en'],['de','en']),
+  episode('73598','205815','3814120','https://www.crunchyroll.com/watch/GE00328118JAJP/keys-to-slaying-the-dragon',['ja'],['de','en']),
   // Four independently checked episode pages for the otherwise unmapped Frieren S2.
   // Explicit language declarations only; no offer count or regional entitlement.
   episode('69956','191260','3449494',crunchy+'watch/GWDU7815J/shall-we-go-then',['ja','de','en'],['de','en']),
@@ -33,5 +66,6 @@ export const providerPages=Object.freeze([
   episode('70864','156483','2785048',crunchy+'watch/GWDU82V7P/reincarnation-and-appraisal',['ja','de','en'],['de','en'])
 ]);
 export const releaseNotices = Object.freeze({
+  '137143': [{label:'Start der deutschen Synchro: 12 Folgen gemeldet (05.03.2026)',url:crunchy+'news/announcements/2026/3/5/aoashi-deutsche-synchro-crunchyroll-stream',name:'Crunchyroll'}],
   '191260': [{label:'Deutsche Synchro gestartet (06.02.2026)',url:'https://www.crunchyroll.com/de/news/announcements/2026/2/6/frieren-staffel-2-deutsche-synchro-crunchyroll-stream',name:'Crunchyroll'}]
 });

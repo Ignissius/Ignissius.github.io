@@ -1,3 +1,4 @@
+import {normalizeCatalogUpdates} from './core/catalog-updates.js';
 import {normalizeHeaderMode} from './core/header-themes.js';
 export const VERSION = 2;
 export const emptyCatalogPersonal=()=>({schema:1,units:{},ignoredWorks:[]});
@@ -5,7 +6,7 @@ export const LANGS = [['jp','JP Original'],['deSub','GER SUB'],['deDub','GER DUB
 export const STATES = ['watch','seen','ignored'];
 export const TYPES = {series:'Serie',movie:'Film',ova:'OVA'};
 export const RELEASE = {airing:'Laufend',complete:'Abgeschlossen',upcoming:'Angekündigt',unknown:'Unbekannt'};
-export const emptyState = () => ({version:VERSION, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list', headerMode:'calendar'}});
+export const emptyState = () => ({version:VERSION, catalogUpdates:null, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list', headerMode:'calendar'}});
 export const normalize = s => String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nonneg = x => Number.isSafeInteger(x)&&x>=0&&x<=100000;
 export const validTotal = x => x===null||(nonneg(x)&&x>0);
@@ -35,7 +36,7 @@ export function validateBackup(input){
   }
  }
  const s=input.settings??{},defaults=emptyState().settings;
- return {version:VERSION,personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list',headerMode:normalizeHeaderMode(s.headerMode)}};
+ return {version:VERSION,catalogUpdates:normalizeCatalogUpdates(input.catalogUpdates),personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list',headerMode:normalizeHeaderMode(s.headerMode)}};
 }
 const isCatalog=title=>title?.source==='catalog';
 const savedCatalog=(state,id)=>Object.hasOwn(state.catalogPersonal.units,id)?state.catalogPersonal.units[id]:{status:null,watched:[]};
@@ -81,7 +82,29 @@ export function restoreTitle(state,title){
  const p=personalFor(state,title);
  if(p.watched.length)setWatched(state,title,p.watched);else changeStatus(state,title,null);
 }
-export function watchPhase(state,title){const p=personalFor(state,title);if(p.watched.length)return 'watching';const available=title.progress?.[state.settings.language];return title.total!==null&&available!==null&&available!==undefined&&available>=title.total?'ready':(title.release==='complete'||title.release==='unknown')&&available==null?'unknown':'waiting';}
+export const WATCH_PHASES=['ready','watching','waiting','unknown'];
+export function watchPhase(state,title){
+ const p=personalFor(state,title);
+ if(p.watched.length||p.unmapped>0)return 'watching';
+ const lang=state.settings.language,available=title.progress?.[lang],best=title.best?.[lang];
+ // Catalogue counts are lower bounds from regional, episode-specific proofs.
+ const full=Number.isSafeInteger(title.total)&&title.total>0&&Number.isSafeInteger(available)&&available>=title.total;
+ const regionalProof=!isCatalog(title)||(best?.country===state.settings.country&&['subscription','channel','free'].includes(best.type)&&best.progress?.[lang]===available);
+ if(full&&regionalProof)return 'ready';
+ if(title.stale||title.release==='unknown')return 'unknown';
+ if(title.release==='airing'||title.release==='upcoming')return 'waiting';
+ // A completed JP season with partial/absent streaming proof may already be available.
+ // Never present missing evidence as proof that a dubbed/subbed season is still airing.
+ if(isCatalog(title)||!Number.isSafeInteger(available)||!Number.isSafeInteger(title.total))return 'unknown';
+ return 'waiting';
+}
+export function groupWatchlist(state,items){
+ const groups=WATCH_PHASES.map(phase=>({phase,items:[]})),byPhase=new Map(groups.map(g=>[g.phase,g]));
+ for(const a of items){
+  if(effectiveStatus(state,a)==='watch')byPhase.get(watchPhase(state,a)).items.push(a);
+ }
+ return groups.filter(g=>g.items.length);
+}
 export function titleMatches(a,q){const words=normalize(q).split(' ').filter(Boolean);const hay=normalize([a.title,a.season,a.year,...a.aliases].join(' '));return words.every(w=>hay.includes(w));}
 export function visibleTitles(catalog,state,view,q='',type='all',release='all'){
  const eligible=catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'||(view==='radar'?!s&&(isCatalog(a)?a.radarEligible:['airing','upcoming','complete'].includes(a.release)):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&(type==='all'||a.type===type)&&(release==='all'||a.release===release);});
@@ -89,6 +112,69 @@ export function visibleTitles(catalog,state,view,q='',type='all',release='all'){
  const realExact=query&&catalog.some(a=>isCatalog(a)&&exact(a));
  const baseTitle=query&&catalog.some(a=>isCatalog(a)&&normalize(a.title)===query);
  return eligible.filter(a=>isCatalog(a)&&realExact&&!baseTitle?exact(a):titleMatches(a,q));
+}
+// Suggestions are read-only; never use approximate title matching as an identity mapping.
+const searchGeneric=new Set(['staffel','season','serie','series','movie','film','ova','part','teil','episode']);
+const searchDigits=s=>s.match(/\p{N}+/gu)?.join('|')??'';
+function editDistance(a,b,limit){
+ const x=Array.from(a),y=Array.from(b);
+ if(Math.abs(x.length-y.length)>limit)return limit+1;
+ let older=[],prev=Array.from({length:y.length+1},(_,i)=>i);
+ for(let i=1;i<=x.length;i++){
+  const row=[i];
+  for(let j=1;j<=y.length;j++){
+   row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));
+   if(i>1&&j>1&&x[i-1]===y[j-2]&&x[i-2]===y[j-1])row[j]=Math.min(row[j],older[j-2]+1);
+  }
+  older=prev;prev=row;
+ }
+ return prev[y.length];
+}
+export function searchTitles(catalog,state,view,q='',type='all',release='all',allows=()=>true){
+ const items=visibleTitles(catalog,state,view,q,type,release).filter(allows);
+ const query=normalize(q),compact=query.replace(/ /g,''),words=query.split(' '),len=Array.from(compact).length;
+ // If an existing direct match is excluded by a filter, respect that filter.
+ if(items.length||len<4||len>100||words.length>8||!/\p{L}/u.test(query)||catalog.some(a=>titleMatches(a,q)))return {items,suggested:false};
+ const limit=len<8?1:2,digits=searchDigits(query),ranked=[];
+ for(const a of visibleTitles(catalog,state,view,'',type,release).filter(allows)){
+  let best=Infinity;
+  const titles=[a.title,...a.aliases].map(normalize).filter(Boolean);
+  for(const name of new Set(titles.flatMap(t=>[t,normalize(t+' '+a.season)]))){
+   const tokens=name.split(' ');
+   for(let size=Math.max(1,words.length-1);size<=words.length+1;size++){
+    for(let i=0;i+size<=tokens.length;i++){
+     const window=tokens.slice(i,i+size);
+     if(!window.some(w=>/\p{L}/u.test(w)&&!searchGeneric.has(w)))continue;
+     const candidate=window.join('');
+     if(searchDigits(window.join(" "))!==digits||Math.abs(Array.from(candidate).length-len)>limit)continue;
+     const distance=editDistance(compact,candidate,limit);
+     if(distance<=limit)best=Math.min(best,distance*2+(i===0&&size===tokens.length?0:1));
+    }
+   }
+  }
+  if(best!==Infinity)ranked.push({a,best});
+ }
+ // Stable ordering for equally close matches; never manufacture or merge a catalogue entry.
+ const suggestions=ranked.sort((a,b)=>a.best-b.best).slice(0,12).map(x=>x.a);
+ return {items:suggestions,suggested:suggestions.length>0};
+}
+// Group only already linked catalogue works; no title-based joins or state changes.
+export function groupCatalogSeries(items){
+ const groups=[],byWork=new Map();
+ for(const a of items){
+  const key=a.type==='series'&&a.source==='catalog'&&a.catalogSource&&a.seriesId
+   ? JSON.stringify([a.catalogSource,a.seriesId]):null;
+  if(key&&byWork.has(key))byWork.get(key).items.push(a);
+  else{
+   const group={key:key??JSON.stringify(['unit',a.id]),items:[a]};
+   groups.push(group);
+   if(key)byWork.set(key,group);
+  }
+ }
+ for(const g of groups){
+  if(g.items.length>1)g.items.sort((a,b)=>a.season.localeCompare(b.season,'de',{numeric:true,sensitivity:'base'}));
+ }
+ return groups;
 }
 export function seriesToggle(state,seriesId,canonical=false){
  const target=canonical?state.catalogPersonal:state,key=canonical?'ignoredWorks':'ignoredSeries';

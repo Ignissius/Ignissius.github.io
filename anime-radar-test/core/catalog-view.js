@@ -5,7 +5,7 @@ import {projectOffers} from './availability-view.js';
 import {covers} from '../data/tvmaze-covers.js';
 import {trustedPoster} from './tvmaze-refresh.js';
 import {releaseNotices} from '../data/provider-links.js';
-import {projectProviderPages} from './provider-hints.js';
+import {projectProviderPages,providerQuickLinks} from './provider-hints.js';
 import {seasonFacts} from '../data/reviewed-season-facts.js';
 
 export function projectLiveCatalog(snapshot) {
@@ -50,7 +50,7 @@ export function projectLiveCatalog(snapshot) {
     return {id:u.id,seriesId:w.id,title:w.title,season:u.title,
       aliases:[...new Set([...w.aliases,...u.aliases])],type:u.format==='special'?'ova':u.format,
       total,release,progress:Object.fromEntries(LANGS.map(([k])=>[k,null])),
-      providers:[],streamingOffers:projectOffers(c,u),poster,providerPages:pages,quickLinks:pages.filter(p=>p.scope!=='episode').sort((a,b)=>Number(b.scope==='unit')-Number(a.scope==='unit')).filter((p,i,all)=>all.findIndex(q=>q.name===p.name&&q.url===p.url)===i),
+      providers:[],streamingOffers:projectOffers(c,u),poster,providerPages:pages,quickLinks:providerQuickLinks(pages),
       notices:releaseNotices[mapping?.externalId]??[],source:'catalog',catalogSource:'tvmaze',description:'',episodes,listed:episodes.length||null,
       passedDates:past,sourceUrl,checkedOn,year:w.year,premiere,nextDate,newSeason,stale,announcedPeriod,reviewConflict,seasonFacts:fact?.sources??[],
       radarEligible:!stale&&(['upcoming','airing'].includes(release)||recentEpisode)};
