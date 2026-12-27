@@ -1,33 +1,97 @@
 import {captureCatalogUpdates,reconcileCatalogUpdates,catalogUpdateReasons,acknowledgeCatalogUpdates} from './core/catalog-updates.js';
-import {emptyState,LANGS,TYPES,RELEASE,normalize,personalFor,effectiveStatus,changeStatus,setWatched,watchPhase,groupWatchlist,searchTitles,groupCatalogSeries,seriesToggle,seriesIgnored,restoreTitle,validateTitle,validateBackup} from './model.js?v=0.5.0';
+import {emptyState,LANGS,TYPES,RELEASE,normalize,personalFor,effectiveStatus,changeStatus,setWatched,watchPhase,groupWatchlist,groupWatchlistSeries,searchTitles,toggleFilterSelection,groupCatalogSeries,seriesSeenCandidates,markSeriesSeen,seriesToggle,seriesIgnored,restoreTitle,validateTitle,validateBackup} from './model.js?v=0.5.3';
 import {getCatalog} from './catalog.js?v=0.4.0';
 import {loadLatestCatalog} from './core/remote-catalog.js';
 import {createRemoteCatalogCache} from './core/remote-catalog-cache.js';
 import {loadArchiveCatalog} from './core/madb-catalog.js';
-import {paginate} from './core/pagination.js';
+import {cumulativeBatch} from './core/pagination.js';
+import {attachSeasonDecor} from './core/season-decor.js';
 import {availabilityFor, provedCountLabel, OFFER_LABELS} from './core/availability-view.js';
-import {matchesProviderFilter,scopeLabel,reviewedEpisodeCounts} from './core/provider-hints.js';
-import {read,save,exportBackup,updateCatalogUpdates} from './storage.js?v=0.5.0';
+import {matchesProviderFilter,scopeLabel,reviewedEpisodeCounts,PROVIDER_NAMES} from './core/provider-hints.js?v=0.5.3';
+import {read,save,exportBackup,updateCatalogUpdates} from './storage.js?v=0.5.3';
 import {HEADER_MODES,HEADER_THEMES,DEFAULT_THEME,chooseHeader,normalizeHeaderMode} from './core/header-themes.js?v=0.5.0';
 import {attachScrollMascot} from './core/scroll-mascot.js?v=0.4.4';
 import {createStartupSplash} from './core/startup-splash.js?v=0.5.1';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VIEWS={radar:['Radar','Neue, laufende und abgeschlossene Veröffentlichungen.'],catalog:['Katalog','Entdecke Titel, Staffeln, Filme und OVAs.'],watchlist:['Watchlist','Beobachten, warten oder direkt weiterschauen.'],seen:['Gesehen','Deine abgeschlossenen Titel und Staffeln.'],ignored:['Ignoriert','Ausgeblendete Titel und Serien – jederzeit reaktivierbar.']};
+const VIEWS={catalog:['Katalog','Entdecke Titel, Staffeln, Filme und OVAs.'],radar:['Radar','Neue, laufende und abgeschlossene Veröffentlichungen.'],watchlist:['Watchlist','Beobachten, warten oder direkt weiterschauen.'],seen:['Gesehen','Deine abgeschlossenen Titel und Staffeln.'],ignored:['Ignoriert','Ausgeblendete Titel und Serien – jederzeit reaktivierbar.']};
+// Locally drawn line icons; the visible labels remain the accessible names.
+const NAV_ICONS={
+ catalog:'<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="m3 12 9 4 9-4M3 17l9 4 9-4"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6.4-6.4"/><circle cx="12" cy="12" r="1"/>',
+ watchlist:'<path d="M6 3.5h12v17l-6-4-6 4v-17Z"/>',
+ seen:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7 5.3-5.3"/>',
+ ignored:'<path d="m3 3 18 18M10 5.6c.6-.1 1.3-.1 2-.1 5 0 8.6 4.5 9.5 6.5a15 15 0 0 1-3.1 3.9M6.3 7.5A16 16 0 0 0 2.5 12c.9 2 4.5 6.5 9.5 6.5 1.2 0 2.3-.3 3.3-.7M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/>'
+};
+const navIcon=v=>`<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${NAV_ICONS[v]}</svg>`;
+
 const PHASE={waiting:'Warte auf Abschluss',ready:'Bereit zum Schauen',watching:'Schaue gerade',unknown:'Verfügbarkeit ungeklärt'};
 let state=emptyState(),view='catalog',liveCatalog=[],archiveCatalog=[],catalogError='',archiveError='',page=0,ready=false,storageFailed=false,toastTimer,modalId=null;
 const modal=$('#modal');
-const heroArt=$('#hero-art');
+const heroArt=$('#hero-art'),heroAmbient=$('#hero-ambient');
 let selectedTheme=null;
 let liveStatus=null;
 let newsSnapshot=new Map(),newsLimit=6,newsShown=false,newsBusy=false;
 let groupContext='',groupOpen=new Map();
+const bulkSeenGroups=new Map();
+let watchOrder='anime';
+const FILTERS={
+ type:[['series','Serien & Spin-offs'],['movie','Filme'],['ova','OVA']],
+ status:Object.entries(RELEASE),
+ provider:PROVIDER_NAMES.map(name=>[name,name]),
+ language:[['deDub','Hinweis: GER DUB'],['deSub','Hinweis: GER SUB'],['enDub','Hinweis: ENG DUB'],['enSub','Hinweis: ENG SUB'],['jp','Hinweis: JP-Ton']]
+};
+const filterKeys=Object.keys(FILTERS);
+const selection=Object.fromEntries(filterKeys.map(key=>[key,[]]));
+const filterInput=(key,index)=>$('#'+key+'-filter-option-'+index);
+function closeFilters(except=null){
+ for(const key of filterKeys)if(key!==except)$('#'+key+'-filter').open=false;
+}
+function renderFilter(key){
+ const chosen=selection[key],options=FILTERS[key],all=chosen.length===0,labels=options.filter(([v])=>chosen.includes(v)).map(([,label])=>label);
+ filterInput(key,0).checked=all;
+ options.forEach(([value],i)=>{filterInput(key,i+1).checked=chosen.includes(value);});
+ const label=$('#'+key+'-filter-value');
+ label.textContent=all?'Alle':labels.length===1?labels[0]:labels.length+' ausgewählt';
+ label.title=all?'Alle':labels.join(', ');
+ $('#'+key+'-filter-summary').setAttribute('aria-label',$('#'+key+'-filter-label').textContent+': '+label.title);
+}
+function initFilters(){
+ for(const key of filterKeys){
+  const options=[['all','Alle'],...FILTERS[key]],details=$('#'+key+'-filter');
+  $('#'+key+'-filter-options').innerHTML=options.map(([value,label],i)=>`<label class="filter-option"><input id="${key}-filter-option-${i}" type="checkbox" value="${esc(value)}">${esc(label)}</label>`).join('');
+  renderFilter(key);
+  details.addEventListener('change',e=>{
+   const value=e.target?.value;
+   if(!options.some(([v])=>v===value))return;
+   selection[key]=toggleFilterSelection(selection[key],value,e.target.checked,FILTERS[key].map(([v])=>v));
+   renderFilter(key);page=0;render();
+  });
+  details.addEventListener('toggle',()=>{if(details.open)closeFilters(key);});
+  details.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();details.open=false;$('#'+key+'-filter-summary').focus?.();}});
+ }
+ document.addEventListener('click',e=>{if(!e.target.closest?.('.multi-filter'))closeFilters();});
+}
+function resetFilters(){
+ for(const key of filterKeys){selection[key]=[];renderFilter(key);}
+ closeFilters();
+}
+
+function syncAmbient(){
+ // Do not request the duplicate on narrower screens. The wide version reuses
+ // the exact selected image URL rather than generating a second asset.
+ const wide=window.innerWidth>1920;
+ heroAmbient.hidden=!wide||heroArt.hidden;
+ if(wide&&!heroArt.hidden&&heroAmbient.src!==heroArt.src)heroAmbient.src=heroArt.src;
+}
 function refreshHeader(){
+ seasonDecor.refresh();
  const theme=chooseHeader(new Date(),state.settings.headerMode);
- if(selectedTheme===theme)return;
+ if(selectedTheme===theme){syncAmbient();return;}
  selectedTheme=theme;
  heroArt.dataset.theme=theme;
  heroArt.hidden=false;
  heroArt.src='./assets/'+HEADER_THEMES[theme].file;
+ syncAmbient();
 }
 heroArt.addEventListener('error',()=>{
  // Failed seasonal asset: try the original banner once; then retain the graphite background.
@@ -35,7 +99,9 @@ heroArt.addEventListener('error',()=>{
   heroArt.dataset.theme=DEFAULT_THEME;
   heroArt.src='./assets/'+HEADER_THEMES[DEFAULT_THEME].file;
  }else heroArt.hidden=true;
+ syncAmbient();
 });
+window.addEventListener('resize',syncAmbient,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHeader();});
 window.addEventListener('focus',refreshHeader);
 // A continuously open tab also updates at local midnight (including DST changes).
@@ -48,6 +114,7 @@ function scheduleHeaderMidnight(){
  midnightTimer=window.setTimeout(()=>{refreshHeader();scheduleHeaderMidnight();},Math.max(1,next-now));
 }
 
+const seasonDecor=attachSeasonDecor({win:window,doc:document,workspace:$('.workspace'),element:$('#season-decor'),art:$('#season-art'),reducedMotion:()=>state.settings.reducedMotion});
 const scrollMascot=attachScrollMascot({win:window,doc:document,watch:$('.watch-panel'),scene:$('#play-scene'),sprite:$('#play-cat'),reducedMotion:()=>state.settings.reducedMotion});
 const splash=createStartupSplash({overlay:$('#catalog-loading'),image:$('#loading-cat'),
  regions:[$('.topbar'),$('.hero'),$('main.shell'),$('footer')],systemMotion:window.matchMedia?.('(prefers-reduced-motion: reduce)'),reducedMotion:()=>state.settings.reducedMotion});
@@ -79,7 +146,13 @@ function seriesCard(group,searching,filtered){
  const rows=group.items,first=rows[0],cover=rows.find(a=>a.poster)?.poster;
  const counts=[['seen','gesehen'],['watch','Watchlist'],['ignored','ignoriert']].map(([status,label])=>[rows.filter(a=>effectiveStatus(state,a)===status).length,label]).filter(([n])=>n).map(([n,label])=>n+' '+label);
  const open=groupOpen.has(group.key)?groupOpen.get(group.key):searching;
- return `<details class="series-group" data-series-group="${esc(group.key)}"${open?' open':''}><summary class="series-summary"><span class="series-thumb" aria-hidden="true">▤${cover?`<img class="cover-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(cover.url)}" alt="" width="210" height="295">`:''}</span><span class="series-summary-text"><strong>${esc(first.title)}</strong><small>${rows.length} ${filtered?'angezeigte ':''}Staffeln${counts.length?' · '+esc(counts.join(' · ')):''}</small></span><span class="series-chevron" aria-hidden="true">⌄</span></summary><div class="series-children">${rows.map(card).join('')}</div></details>`;
+ const candidates=seriesSeenCandidates(state,rows);
+ const all=candidates.length+rows.filter(a=>effectiveStatus(state,a)==='seen').length===rows.length;
+ const label='✓ '+(all?(filtered?'Alle angezeigten Staffeln':'Alle Staffeln'):(filtered?'Angezeigte abgeschlossene Staffeln':'Abgeschlossene Staffeln'))+' als gesehen ('+candidates.length+')';
+ if(candidates.length)bulkSeenGroups.set(group.key,rows);
+ const bulk=candidates.length?`<div class="series-bulk">${action('series-seen',label,group.key,'success')}</div>`:'';
+
+ return `<details class="series-group" data-series-group="${esc(group.key)}"${open?' open':''}><summary class="series-summary"><span class="series-thumb" aria-hidden="true">▤${cover?`<img class="cover-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(cover.url)}" alt="" width="210" height="295">`:''}</span><span class="series-summary-text"><strong>${esc(first.title)}</strong><small>${rows.length} ${filtered?'angezeigte ':''}Staffeln${counts.length?' · '+esc(counts.join(' · ')):''}</small></span><span class="series-chevron" aria-hidden="true">⌄</span></summary>${bulk}<div class="series-children">${rows.map(card).join('')}</div></details>`;
 }
 function rememberSeriesGroups(context){
  if(groupContext!==context){groupContext=context;groupOpen=new Map();return;}
@@ -87,10 +160,12 @@ function rememberSeriesGroups(context){
   groupOpen.set(el.dataset.seriesGroup,el.open);
  }
 }
-function watchSections(pageItems,allGroups){
- const totals=new Map(allGroups.map(g=>[g.phase,g.items.length]));
+function watchSections(pageGroups,allGroups){
  const explanations={ready:'Alle Folgen in der Wunschsprache belegt oder selbst eingetragen.',watching:'Du hast bereits Folgen abgehakt.',waiting:'Veröffentlichung oder Sprachfassung noch nicht abgeschlossen.',unknown:'Daten zur vollständigen Verfügbarkeit fehlen oder sind veraltet.'};
- return groupWatchlist(state,pageItems).map(g=>`<section class="watch-section" data-phase="${g.phase}" aria-labelledby="watch-section-${g.phase}"><div class="watch-section-heading"><h3 id="watch-section-${g.phase}">${esc(PHASE[g.phase])}</h3>${badge(g.phase,totals.get(g.phase))}</div><p class="watch-section-note">${esc(explanations[g.phase])}</p><div class="watch-section-cards">${g.items.map(card).join('')}</div></section>`).join('');
+ return allGroups.map(g=>{
+  const groups=pageGroups.filter(item=>item.phase===g.phase);
+  return groups.length?`<section class="watch-section" data-phase="${g.phase}" aria-labelledby="watch-section-${g.phase}"><div class="watch-section-heading"><h3 id="watch-section-${g.phase}">${esc(PHASE[g.phase])}</h3>${badge(g.phase,g.items.length)}</div><p class="watch-section-note">${esc(explanations[g.phase])}</p><div class="watch-section-cards">${groups.map(group=>seriesCard(group,true,true)).join('')}</div></section>`:'';
+ }).join('');
 }
 function visibleNews(){
  const country=state.settings.country;
@@ -121,12 +196,53 @@ async function readNews(ids){
  await rememberNews(previous=>acknowledgeCatalogUpdates(previous??state.catalogUpdates,newsSnapshot,ids,country));
  newsBusy=false;render();
 }
-function render(){if(!ready)return;refreshHeader();splash.refresh();renderNews();const catalog=cat();document.documentElement.classList.toggle('reduced',state.settings.reducedMotion);$('#nav').innerHTML=Object.entries(VIEWS).map(([v,[label]])=>`<button class="${view===v?'active':''}" data-go="${v}" ${view===v?'aria-current="page"':''}>${label}</button>`).join('');$('#view-title').textContent=VIEWS[view][0];$('#view-subtitle').textContent=view==='watchlist'?('Wunschsprache: '+LANGS.find(([k])=>k===state.settings.language)[1]+' · '+(state.settings.country==='AT'?'Österreich':'Deutschland')):VIEWS[view][1];$('#demo-toggle').textContent=state.settings.demo?'Beispiele ausblenden':'Beispiele einblenden';$('#demo-notice strong').textContent=`Katalog · ${(liveCatalog.length+archiveCatalog.length).toLocaleString('de-DE')} Veröffentlichungen`;
+// Observe the end of the current list, keeping a keyboard-accessible fallback.
+let currentResults=null,moreObserver=null,autoUntil=10;
+const pager=$('#pager'),results=$('#results');
+function renderBatch(append){
+ const r=currentResults;if(!r)return;
+ const {groups,list,suggested,watchGroups,grouped,searching,filtered}=r;
+ const paged=cumulativeBatch(groups,page);page=paged.page;
+ const format=item=>grouped?seriesCard(item,view==='watchlist'||searching,filtered):card(item);
+ $('#result-count').textContent=suggested?`Ähnliche Treffer – Schreibweise prüfen (${list.length})`:list.length?groups.length===list.length?`${paged.first}–${paged.last} von ${list.length.toLocaleString('de-DE')} Einträgen`:`${paged.first}–${paged.last} von ${groups.length.toLocaleString('de-DE')} ${view==='watchlist'?'Anime-Gruppen':'Katalogkarten'} · ${list.length.toLocaleString('de-DE')} Einträge`:'0 Einträge';
+ if(!list.length)results.innerHTML=`<div class="empty"><div class="empty-icon">✧</div><h3>Hier ist gerade nichts.</h3><p>${view==='catalog'||view==='radar'?'Ändere die Filter oder füge einen Titel hinzu.':'Im Katalog kannst du Staffeln zu deiner Liste hinzufügen.'}</p><button class="text-btn" data-go="catalog">Zum Katalog</button></div>`;
+ else if(watchGroups){
+  // The optional phase view spans multiple sections; preserve expanded groups.
+  if(append)rememberSeriesGroups(groupContext);
+  results.innerHTML=watchSections(paged.items,watchGroups);
+ }else if(append){
+  const html=paged.items.slice(r.rendered).map(format).join('');
+  if(results.insertAdjacentHTML)results.insertAdjacentHTML('beforeend',html);
+  else results.innerHTML+=html;
+ }else results.innerHTML=paged.items.map(format).join('');
+ r.rendered=paged.last;
+ const previouslyFocused=document.activeElement?.dataset?.action==='more';
+ pager.innerHTML=paged.hasMore?`<span>${page<autoUntil?'Weitere Einträge werden beim Scrollen geladen.':'Weitere Einträge bei Bedarf laden.'}</span><button class="secondary" data-action="more">Weitere laden</button>`:'';
+ // No automatic jump to top; retain the fallback button focus if used.
+ if(previouslyFocused&&paged.hasMore)pager.querySelector?.('button')?.focus?.({preventScroll:true});
+ moreObserver?.disconnect();
+ if(paged.hasMore&&page<autoUntil)moreObserver?.observe(pager);
+ seasonDecor.refresh();
+}
+function loadMore(automatic=false){
+ if(!ready||!currentResults||modal.open)return;
+ if(automatic&&(page>=autoUntil||document.activeElement?.closest?.('footer,#pager')))return;
+ if(!cumulativeBatch(currentResults.groups,page).hasMore)return;
+ if(!automatic&&page>=autoUntil)autoUntil=page+10;
+ page++;renderBatch(true);
+}
+if(window.IntersectionObserver)moreObserver=new window.IntersectionObserver(entries=>{
+ if(entries.some(entry=>entry.isIntersecting))loadMore(true);
+},{rootMargin:'0px 0px 320px 0px'});
+function render(){if(!ready)return;if(page===0)autoUntil=10;refreshHeader();splash.refresh();renderNews();const catalog=cat();document.documentElement.classList.toggle('reduced',state.settings.reducedMotion);$('#nav').innerHTML=Object.entries(VIEWS).map(([v,[label]])=>`<button class="${view===v?'active':''}" data-go="${v}" ${view===v?'aria-current="page"':''}>${navIcon(v)}<span class="nav-label">${label}</span></button>`).join('');$('#view-title').textContent=VIEWS[view][0];$('#view-subtitle').textContent=view==='watchlist'?('Wunschsprache: '+LANGS.find(([k])=>k===state.settings.language)[1]+' · '+(state.settings.country==='AT'?'Österreich':'Deutschland')):VIEWS[view][1];$('#demo-toggle').textContent=state.settings.demo?'Beispiele ausblenden':'Beispiele einblenden';$('#demo-notice strong').textContent=`Katalog · ${(liveCatalog.length+archiveCatalog.length).toLocaleString('de-DE')} Veröffentlichungen`;
  $('#demo-notice small').textContent=[`${liveCatalog.length} TVmaze-Staffeln · ${archiveCatalog.length.toLocaleString('de-DE')} historische TV-Archiveinträge.${liveCatalog.length?' · TVmaze-Datenstand: '+liveStatus.checkedOn:''}`,catalogError?' TVmaze nicht geladen.':'',liveStatus?.status==='fallback'?' Letzter gültiger Datenstand – kein neuer Abruf bestätigt.':'',archiveError?' MADB-Archiv nicht geladen.':'',' JP-Sendetermine sind keine Streamingnachweise.'].join(' ');
  const counts=[['catalog','◈',catalog.length,'Im Katalog'],['watchlist','☆',catalog.filter(a=>effectiveStatus(state,a)==='watch').length,'Auf der Watchlist'],['seen','✓',catalog.filter(a=>effectiveStatus(state,a)==='seen').length,'Gesehen'],['ignored','⊘',catalog.filter(a=>effectiveStatus(state,a)==='ignored').length,'Ignoriert']];$('#stats').innerHTML=counts.map(([v,i,n,l])=>`<button class="stat" data-go="${v}" data-view="${v}"><span class="stat-icon">${i}</span><span><b class="stat-num">${n}</b><span class="stat-label">${l}</span></span></button>`).join('');
- const {items:list,suggested}=searchTitles(catalog,state,view,$('#search').value,$('#type-filter').value,$('#status-filter').value,a=>matchesProviderFilter(a,$('#provider-filter').value||'all',$('#language-filter').value||'all'));const watchGroups=view==='watchlist'?groupWatchlist(state,list):null;$('#results').classList.toggle('grid',state.settings.layout==='grid');$('#layout').textContent=state.settings.layout==='grid'?'☰ Liste':'▦ Karten';const searching=!!normalize($('#search').value),filtered=searching||['#type-filter','#status-filter','#provider-filter','#language-filter'].some(id=>!['','all'].includes($(id).value));const grouped=view==='catalog',groups=grouped?groupCatalogSeries(list):watchGroups?watchGroups.flatMap(g=>g.items):list;rememberSeriesGroups(JSON.stringify([view,$('#search').value,$('#type-filter').value,$('#status-filter').value,$('#provider-filter').value,$('#language-filter').value]));const paged=paginate(groups,page);page=paged.page;$('#result-count').textContent=suggested?`Ähnliche Treffer – Schreibweise prüfen (${list.length})`:list.length?groups.length===list.length?`${paged.first}–${paged.last} von ${list.length.toLocaleString('de-DE')} Einträgen`:`${paged.first}–${paged.last} von ${groups.length.toLocaleString('de-DE')} Katalogkarten · ${list.length.toLocaleString('de-DE')} Einträge`:'0 Einträge';$('#pager').innerHTML=paged.pages>1?`<button class="secondary" data-action="page" data-page="${page-1}" ${page===0?'disabled':''}>← Zurück</button><span>Seite ${page+1} / ${paged.pages}</span><button class="secondary" data-action="page" data-page="${page+1}" ${page===paged.pages-1?'disabled':''}>Weiter →</button>`:'';$('#results').innerHTML=list.length?(watchGroups?watchSections(paged.items,watchGroups):paged.items.map(item=>grouped?seriesCard(item,searching,filtered):card(item)).join('')):`<div class="empty"><div class="empty-icon">✧</div><h3>Hier ist gerade nichts.</h3><p>${view==='catalog'||view==='radar'?'Ändere die Filter oder füge einen Titel hinzu.':'Im Katalog kannst du Staffeln zu deiner Liste hinzufügen.'}</p><button class="text-btn" data-go="catalog">Zum Katalog</button></div>`;
- const watch=groupWatchlist(state,catalog).flatMap(g=>g.items);$('#watch-content').innerHTML=watch.length?watch.slice(0,8).map(a=>{const p=personalFor(state,a),phase=watchPhase(state,a);return `<article class="watch-item">${badge(phase,PHASE[phase])}<h3><button data-action="details" data-id="${esc(a.id)}">${esc(a.title)}</button></h3><span class="meta">${esc(a.season)}</span>${releases(a)}${langBar(a,'deSub','GER SUB')}${sourceNote(a,'deSub')}${langBar(a,'deDub','GER DUB','amber')}${sourceNote(a,'deDub')}${pageHints(a)}${bar('Gesehen',p.watched.length,a.total,'green')}</article>`;}).join('')+(watch.length>8?`<small>+ ${watch.length-8} weitere Titel</small>`:''):`<div class="empty"><span class="empty-icon">☆</span><h3>Noch keine Anime</h3><p>Füge eine Staffel über Radar oder Katalog hinzu.</p></div>`;scrollMascot.refresh();}
-function go(v){if(!Object.hasOwn(VIEWS,v))return;view=v;page=0;$('#search').value='';$('#type-filter').value='all';$('#status-filter').value='all';$('#provider-filter').value='all';$('#language-filter').value='all';if(location.hash!==`#${v}`)history.replaceState(null,'',`#${v}`);render();}
+ $('#hide-seen-control').hidden=view!=='catalog';$('#hide-seen').checked=state.settings.hideSeen;
+ $('#watch-sort-control').hidden=view!=='watchlist';$('#watch-sort').value=watchOrder;
+ bulkSeenGroups.clear();
+ const {items:list,suggested}=searchTitles(catalog,state,view,$('#search').value,selection.type,selection.status,a=>matchesProviderFilter(a,selection.provider,selection.language));const watchGroups=view==='watchlist'&&watchOrder==='phase'?groupWatchlist(state,list):null;$('#results').classList.toggle('grid',state.settings.layout==='grid');$('#layout').textContent=state.settings.layout==='grid'?'☰ Liste':'▦ Karten';const searching=!!normalize($('#search').value),filtered=searching||(view==='catalog'&&state.settings.hideSeen)||filterKeys.some(key=>selection[key].length>0);const grouped=view==='catalog'||view==='watchlist',groups=watchGroups?watchGroups.flatMap(g=>groupWatchlistSeries(state,g.items).map(group=>({...group,phase:g.phase,key:JSON.stringify([g.phase,group.key])}))):view==='watchlist'?groupWatchlistSeries(state,list):view==='catalog'?groupCatalogSeries(list):list;rememberSeriesGroups(JSON.stringify([view,$('#search').value,...filterKeys.map(key=>selection[key]),view==='catalog'&&state.settings.hideSeen,view==='watchlist'&&watchOrder]));currentResults={groups,list,suggested,watchGroups,grouped,searching,filtered,rendered:0};renderBatch(false);
+ const watch=groupWatchlistSeries(state,catalog).flatMap(g=>g.items);$('#watch-content').innerHTML=watch.length?watch.slice(0,8).map(a=>{const p=personalFor(state,a),phase=watchPhase(state,a);return `<article class="watch-item">${badge(phase,PHASE[phase])}<h3><button data-action="details" data-id="${esc(a.id)}">${esc(a.title)}</button></h3><span class="meta">${esc(a.season)}</span>${releases(a)}${langBar(a,'deSub','GER SUB')}${sourceNote(a,'deSub')}${langBar(a,'deDub','GER DUB','amber')}${sourceNote(a,'deDub')}${pageHints(a)}${bar('Gesehen',p.watched.length,a.total,'green')}</article>`;}).join('')+(watch.length>8?`<small>+ ${watch.length-8} weitere Titel</small>`:''):`<div class="empty"><span class="empty-icon">☆</span><h3>Noch keine Anime</h3><p>Füge eine Staffel über Radar oder Katalog hinzu.</p></div>`;scrollMascot.refresh();}
+function go(v){if(!Object.hasOwn(VIEWS,v))return;view=v;page=0;$('#search').value='';resetFilters();if(location.hash!==`#${v}`)history.replaceState(null,'',`#${v}`);render();}
 function showModal(markup){$('#modal-content').innerHTML=`<div class="modal-inner">${markup}</div>`;if(!modal.open)modal.showModal();}
 const modalHead=(title,sub='')=>`<div class="modal-head"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div><button class="icon-btn" data-action="close" aria-label="Schließen">×</button></div>`;
 function details(a){
@@ -151,8 +267,16 @@ function details(a){
  ${a.source==='manual'?`<section class="modal-section"><div class="actions">${action('edit','Titel bearbeiten',a.id)}${action('delete','Eigenen Titel löschen',a.id,'danger')}</div></section>`:''}`);
 }
 function titleForm(a=null){modalId=null;const series=[...new Map(cat().filter(t=>t.source==='manual').map(t=>[t.seriesId,t])).values()];const selected=a?.seriesId??'';const progress=LANGS.map(([k,label])=>`<label>${label}<input type="number" name="${k}" min="0" max="100000" value="${a?.progress[k]??''}" placeholder="Unbekannt"></label>`).join('');showModal(modalHead(a?'Titel bearbeiten':'Eigenen Titel hinzufügen','Manueller Eintrag. Keine automatische Verfügbarkeitsprüfung.')+`<form id="title-form" data-edit="${esc(a?.id??'')}"><div class="form-grid"><label class="full">Anime-Titel<input name="title" required maxlength="250" value="${esc(a?.title??'')}" placeholder="Name des Anime"></label><label>Staffel / Teil<input name="season" required maxlength="250" value="${esc(a?.season??'Staffel 1')}"></label><label>Format<select name="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${a?.type===k?'selected':''}>${v}</option>`).join('')}</select></label><label class="full">Zu welcher Serie gehört der Eintrag?<select name="seriesId"><option value="">Neue eigenständige Serie</option>${series.map(t=>`<option value="${esc(t.seriesId)}" ${t.seriesId===selected?'selected':''}>${esc(t.title)}</option>`).join('')}</select></label><label class="full">Alternativtitel (getrennt durch |)<input name="aliases" maxlength="1000" value="${esc(a?.aliases.join(' | ')??'')}"></label><label>Gesamtfolgen<input name="total" type="number" min="1" max="100000" value="${a?.total??''}" placeholder="Unbekannt"></label><label>Veröffentlichungsstatus<select name="release">${Object.entries(RELEASE).map(([k,v])=>`<option value="${k}" ${(a?.release??'unknown')===k?'selected':''}>${v}</option>`).join('')}</select></label></div><section class="modal-section"><h3>Veröffentlichte Folgen je Sprache</h3><p>Felder leer lassen, wenn der Stand unbekannt ist. 0 bedeutet bestätigt keine Folgen.</p><div class="form-grid">${progress}</div></section><div class="actions"><button class="primary" type="submit">Titel speichern</button><button type="button" class="secondary" data-action="close">Abbrechen</button></div></form>`);}
-function settings(){modalId=null;showModal(modalHead('Einstellungen','Deine Daten bleiben auf diesem Gerät und in diesem Browser.')+`<section class="modal-section"><h3>Radar</h3><div class="setting-row"><label for="country">Land</label><select id="country" data-setting="country"><option value="DE" ${state.settings.country==='DE'?'selected':''}>Deutschland</option><option value="AT" ${state.settings.country==='AT'?'selected':''}>Österreich</option></select></div><div class="setting-row"><label for="language">Bevorzugte Sprachversion</label><select id="language" data-setting="language">${LANGS.map(([key,label])=>`<option value="${key}" ${state.settings.language===key?'selected':''}>${label}</option>`).join('')}</select></div><div class="setting-row"><label for="header-mode">Header-Motive</label><select id="header-mode" data-setting="headerMode">${HEADER_MODES.map(([key,label])=>`<option value="${key}" ${state.settings.headerMode===key?'selected':''}>${label}</option>`).join('')}</select></div><label class="setting-row">Animationen reduzieren<input type="checkbox" data-setting="reducedMotion" ${state.settings.reducedMotion?'checked':''}></label><label class="setting-row">Fiktive Beispiele einblenden<input type="checkbox" data-setting="demo" ${state.settings.demo?'checked':''}></label></section><section class="modal-section"><h3>Persönliche Daten sichern</h3><p>Browserdaten können gelöscht werden. Exportiere regelmäßig eine JSON-Sicherung. Der Import ersetzt nach Bestätigung deine aktuellen Daten.</p><div class="actions"><button class="primary" data-action="export">Backup exportieren</button><button class="secondary" data-action="import">Backup importieren</button><input id="import-file" type="file" accept=".json,application/json" hidden></div><button class="secondary" data-action="persist">Dauerhaften Browserspeicher anfragen</button><p id="persistence-status"></p></section><section class="modal-section"><h3>Version 0.5.2</h3><p>TVmaze-Katalog und historisches MADB-TV-Archiv mit lokalen Sehständen. Beim Seitenstart wird der zentral geprüfte TVmaze-Stand abgerufen, nach erfolgreichem Abruf eine Stunde lokal zwischengespeichert. Bei Ausfall bleibt der letzte gültige Stand erhalten. Termine und Anbieterhinweise sind keine regionalen Streamingnachweise.</p><a class="provider-link" href="./lab/">API-Quellentest (Entwicklung) ↗</a></section>`);}
-function handleAction(el){const action=el.dataset.action;if(action==='news-more'){newsLimit+=6;renderNews();return;}if(action==='news-read'){readNews([el.dataset.id]);return;}if(action==='news-read-all'){readNews(visibleNews().map(x=>x.a.id));return;}if(action==='page'){page=Number(el.dataset.page);render();$('#results').scrollIntoView?.({behavior:'instant',block:'start'});return;}const a=el.dataset.id?find(el.dataset.id):null;if(action==='close'){modal.close();return;}if(action==='export'){exportBackup(state);toast('Sicherung wird heruntergeladen.');return;}if(action==='import'){$('#import-file').click();return;}if(action==='persist'){navigator.storage?.persist?.().then(ok=>{$('#persistence-status')&&($('#persistence-status').textContent=ok?'Dauerhafter Speicher wurde gewährt. Backups bleiben empfohlen.':'Browser hat keinen dauerhaften Speicher zugesichert.');}).catch(()=>toast('Speicheranfrage nicht möglich.',true));return;}if(!a)return;if(action==='details'){details(a);return;}if(action==='edit'){titleForm(a);return;}if(action==='delete'){if(a.source!=='manual'||!confirm('Diesen eigenen Eintrag und seinen Sehstand wirklich löschen?'))return;state.manual=state.manual.filter(x=>x.id!==a.id);delete state.personal[a.id];modal.close();commit('Eigener Titel gelöscht.');return;}
+function settings(){modalId=null;showModal(modalHead('Einstellungen','Deine Daten bleiben auf diesem Gerät und in diesem Browser.')+`<section class="modal-section"><h3>Radar</h3><div class="setting-row"><label for="country">Land</label><select id="country" data-setting="country"><option value="DE" ${state.settings.country==='DE'?'selected':''}>Deutschland</option><option value="AT" ${state.settings.country==='AT'?'selected':''}>Österreich</option></select></div><div class="setting-row"><label for="language">Bevorzugte Sprachversion</label><select id="language" data-setting="language">${LANGS.map(([key,label])=>`<option value="${key}" ${state.settings.language===key?'selected':''}>${label}</option>`).join('')}</select></div><div class="setting-row"><label for="header-mode">Header-Motive</label><select id="header-mode" data-setting="headerMode">${HEADER_MODES.map(([key,label])=>`<option value="${key}" ${state.settings.headerMode===key?'selected':''}>${label}</option>`).join('')}</select></div><label class="setting-row">Animationen reduzieren<input type="checkbox" data-setting="reducedMotion" ${state.settings.reducedMotion?'checked':''}></label><label class="setting-row">Fiktive Beispiele einblenden<input type="checkbox" data-setting="demo" ${state.settings.demo?'checked':''}></label></section><section class="modal-section"><h3>Persönliche Daten sichern</h3><p>Browserdaten können gelöscht werden. Exportiere regelmäßig eine JSON-Sicherung. Der Import ersetzt nach Bestätigung deine aktuellen Daten.</p><div class="actions"><button class="primary" data-action="export">Backup exportieren</button><button class="secondary" data-action="import">Backup importieren</button><input id="import-file" type="file" accept=".json,application/json" hidden></div><button class="secondary" data-action="persist">Dauerhaften Browserspeicher anfragen</button><p id="persistence-status"></p></section><section class="modal-section"><h3>Version 0.5.3</h3><p>TVmaze-Katalog und historisches MADB-TV-Archiv mit lokalen Sehständen. Beim Seitenstart wird der zentral geprüfte TVmaze-Stand abgerufen, nach erfolgreichem Abruf eine Stunde lokal zwischengespeichert. Bei Ausfall bleibt der letzte gültige Stand erhalten. Termine und Anbieterhinweise sind keine regionalen Streamingnachweise.</p><a class="provider-link" href="./lab/">API-Quellentest (Entwicklung) ↗</a></section>`);}
+function handleAction(el){const action=el.dataset.action;if(action==='series-seen'){
+ const rows=bulkSeenGroups.get(el.dataset.id);
+ if(!rows)return;
+ const candidates=seriesSeenCandidates(state,rows);
+ if(!candidates.length||!confirm(`${rows[0].title}: ${candidates.length} angezeigte, vollständig erfasste und abgeschlossene Staffeln als gesehen markieren?\n\nIgnorierte, laufende, angekündigte und unklare Staffeln bleiben unverändert. Künftige Staffeln werden nicht automatisch markiert.`))return;
+ const count=markSeriesSeen(state,rows);
+ if(count)commit(count===1?'Staffel als gesehen markiert.':count+' Staffeln als gesehen markiert.');
+ return;
+ }if(action==='news-more'){newsLimit+=6;renderNews();return;}if(action==='news-read'){readNews([el.dataset.id]);return;}if(action==='news-read-all'){readNews(visibleNews().map(x=>x.a.id));return;}if(action==='more'){loadMore();return;}const a=el.dataset.id?find(el.dataset.id):null;if(action==='close'){modal.close();return;}if(action==='export'){exportBackup(state);toast('Sicherung wird heruntergeladen.');return;}if(action==='import'){$('#import-file').click();return;}if(action==='persist'){navigator.storage?.persist?.().then(ok=>{$('#persistence-status')&&($('#persistence-status').textContent=ok?'Dauerhafter Speicher wurde gewährt. Backups bleiben empfohlen.':'Browser hat keinen dauerhaften Speicher zugesichert.');}).catch(()=>toast('Speicheranfrage nicht möglich.',true));return;}if(!a)return;if(action==='details'){details(a);return;}if(action==='edit'){titleForm(a);return;}if(action==='delete'){if(a.source!=='manual'||!confirm('Diesen eigenen Eintrag und seinen Sehstand wirklich löschen?'))return;state.manual=state.manual.filter(x=>x.id!==a.id);delete state.personal[a.id];modal.close();commit('Eigener Titel gelöscht.');return;}
  if(action==='series'){if(!seriesIgnored(state,a)&&!confirm('Alle Staffeln dieser Serie ignorieren? Gespeicherte Sehstände bleiben erhalten.'))return;seriesToggle(state,a.seriesId,a.source==='catalog');commit(seriesIgnored(state,a)?'Gesamte Serie ignoriert.':'Gesamte Serie reaktiviert.');if(modal.open)details(a);return;}
  if(action==='restore'){if(seriesIgnored(state,a)){if(!confirm('Diese Serie wird vollständig ignoriert. Gesamte Serie reaktivieren?'))return;seriesToggle(state,a.seriesId,a.source==='catalog');}else{restoreTitle(state,a);}commit('Reaktiviert.');if(modal.open)details(a);return;}
  if(seriesIgnored(state,a)){toast('Reaktiviere zuerst die gesamte Serie.',true);return;}
@@ -161,7 +285,7 @@ function handleAction(el){const action=el.dataset.action;if(action==='news-more'
 
 document.addEventListener('error',e=>{if(e.target?.classList?.contains?.('cover-image'))e.target.remove();},true);
 document.addEventListener('click',e=>{const el=e.target.closest('button[data-action],button[data-go]');if(!el||!ready)return;if(el.dataset.go){go(el.dataset.go);if(el.closest('.hero'))$('.workspace').scrollIntoView({behavior:state.settings.reducedMotion?'instant':'smooth'});}else handleAction(el);});
-const filterChanged=()=>{page=0;render();};$('#search').addEventListener('input',filterChanged);$('#type-filter').addEventListener('change',filterChanged);$('#status-filter').addEventListener('change',filterChanged);$('#provider-filter').addEventListener('change',filterChanged);$('#language-filter').addEventListener('change',filterChanged);$('#settings').addEventListener('click',()=>ready&&settings());$('#add-title').addEventListener('click',()=>ready&&titleForm());$('#demo-toggle').addEventListener('click',()=>{if(!ready)return;state.settings.demo=!state.settings.demo;commit();});$('#layout').addEventListener('click',()=>{if(!ready)return;state.settings.layout=state.settings.layout==='list'?'grid':'list';commit();});$('#aside-toggle').addEventListener('click',e=>{const closed=$('.watch-panel').classList.toggle('collapsed');e.currentTarget.textContent=closed?'+':'−';e.currentTarget.setAttribute('aria-expanded',String(!closed));e.currentTarget.setAttribute('aria-label',closed?'Watchlist ausklappen':'Watchlist einklappen');scrollMascot.refresh();});
+const filterChanged=()=>{page=0;render();};$('#watch-sort').addEventListener('change',()=>{if(!ready||view!=='watchlist')return;watchOrder=$('#watch-sort').value==='phase'?'phase':'anime';page=0;render();});$('#hide-seen').addEventListener('change',()=>{if(!ready||view!=='catalog')return;state.settings.hideSeen=$('#hide-seen').checked;page=0;commit();});$('#search').addEventListener('input',filterChanged);initFilters();$('#settings').addEventListener('click',()=>ready&&settings());$('#add-title').addEventListener('click',()=>ready&&titleForm());$('#demo-toggle').addEventListener('click',()=>{if(!ready)return;state.settings.demo=!state.settings.demo;commit();});$('#layout').addEventListener('click',()=>{if(!ready)return;state.settings.layout=state.settings.layout==='list'?'grid':'list';commit();});$('#aside-toggle').addEventListener('click',e=>{const closed=$('.watch-panel').classList.toggle('collapsed');e.currentTarget.textContent=closed?'+':'−';e.currentTarget.setAttribute('aria-expanded',String(!closed));e.currentTarget.setAttribute('aria-label',closed?'Watchlist ausklappen':'Watchlist einklappen');scrollMascot.refresh();});
 modal.addEventListener('close',()=>{modalId=null;});
 modal.addEventListener('change',async e=>{const el=e.target;if(el.dataset.setting){const k=el.dataset.setting;state.settings[k]=k==='headerMode'?normalizeHeaderMode(el.value):el.type==='checkbox'?el.checked:el.value;commit('Einstellung gespeichert.');}if(el.id==='import-file'&&el.files[0]){try{if(el.files[0].size>20*1024*1024)throw Error('Datei ist zu groß.');const next=validateBackup(JSON.parse(await el.files[0].text()));if(!confirm('Die Sicherung ersetzt alle aktuellen persönlichen Daten und eigenen Titel. Fortfahren?'))return;state=next;state.catalogUpdates=reconcileCatalogUpdates(state.catalogUpdates,newsSnapshot);newsShown=false;commit('Sicherung importiert.',true);settings();}catch(err){toast(err.message,true);}finally{el.value='';}}});
 modal.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);if(f.id==='watched-form'){const a=find(modalId);if(!a)return;const n=Number(d.get('count'));if(!Number.isInteger(n)||n<0||n>(a.total??100000))return;setWatched(state,a,Array.from({length:n},(_,i)=>i+1));commit('Sehstand gespeichert.');details(a);}if(f.id==='title-form'){try{const old=state.manual.find(a=>a.id===f.dataset.edit),existingSeries=d.get('seriesId'),id=old?.id??`local:${crypto.randomUUID()}`,seriesId=existingSeries||old?.seriesId||`series:${crypto.randomUUID()}`;const number=k=>d.get(k)===''?null:Number(d.get(k));const a=validateTitle({id,seriesId,title:d.get('title'),season:d.get('season'),aliases:String(d.get('aliases')).split('|'),type:d.get('type'),total:number('total'),release:d.get('release'),progress:Object.fromEntries(LANGS.map(([k])=>[k,number(k)])),providers:old?.providers??[]});const dupe=cat().filter(t=>t.source!=='demo').find(t=>t.id!==id&&normalize(t.title)===normalize(a.title)&&normalize(t.season)===normalize(a.season)&&t.type===a.type);if(dupe)throw Error('Dieser Titel und diese Staffel sind bereits angelegt.');if(old&&personalFor(state,id).watched.some(n=>a.total!==null&&n>a.total)&&!confirm('Die neue Gesamtzahl ist kleiner als dein Sehstand. Überzählige Episoden entfernen?'))return;if(old){state.manual=state.manual.map(t=>t.id===id?a:t);const p=personalFor(state,id);if(p.status==='seen')changeStatus(state,a,'seen');else if(p.status==='watch')setWatched(state,a,p.watched);}else state.manual.push(a);go('catalog');commit('Titel gespeichert.');details(a);}catch(err){toast(err.message,true);}}});

@@ -1,7 +1,7 @@
 // Provider page declarations deliberately remain separate from regional offers.
 // A language hint NEVER increases availability progress or enables watch readiness.
 import {providerPages} from '../data/provider-links.js';
-import {LANGS} from '../model.js';
+import {LANGS,filterIsAll,filterMatches} from '../model.js?v=0.5.3';
 export const PROVIDER_NAMES=['Crunchyroll','Netflix','Disney+','Prime Video','Aniverse','ADN'];
 const has=(list,lang)=>Array.isArray(list)&&list.includes(lang);
 export function declaredLanguages(p){
@@ -27,12 +27,14 @@ export function projectProviderPages(c,u,showId,seasonId,pages=providerPages){
   });
 }
 export function matchesProviderFilter(title,provider='all',language='all'){
-  if(provider==='all'&&language==='all')return true;
-  const nameMatches=p=>provider==='all'||p.name===provider||p.host===provider;
+  if(filterIsAll(provider)&&filterIsAll(language))return true;
+  const nameMatches=p=>filterMatches(provider,p.name)||filterMatches(provider,p.host);
+  const progressMatches=p=>filterIsAll(language)||LANGS.some(([key])=>filterMatches(language,key)&&p.progress?.[key]>0);
+  const pageMatches=p=>filterIsAll(language)||(!p.caution&&p.languages?.some(key=>filterMatches(language,key)));
   // Regional evidence and page metadata are independent. No matching tracks
   // across different providers; cautionary pages cannot serve as language hits.
-  return (title.providers??[]).some(p=>nameMatches(p)&&(language==='all'||p.progress?.[language]>0))||
-    (title.providerPages??[]).some(p=>nameMatches(p)&&(language==='all'||(!p.caution&&p.languages?.includes(language))));
+  return (title.providers??[]).some(p=>nameMatches(p)&&progressMatches(p))||
+    (title.providerPages??[]).some(p=>nameMatches(p)&&pageMatches(p));
 }
 export const scopeLabel=p=>p.scope==='episode'?'Folge '+p.episodeNumber:p.scope==='unit'?'Staffel':'Serie';
 
