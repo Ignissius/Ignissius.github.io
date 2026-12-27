@@ -193,12 +193,39 @@ html:has(.catalog-loading:not([hidden]):not([data-phase="leaving"])) { overflow:
 .brand-paw i:nth-child(3){right:6px;top:1px;transform:rotate(12deg)}
 .brand-paw i:nth-child(4){right:0;top:8px;transform:rotate(28deg)}
 
-/* The wide-screen surround samples the same artwork; the actual header stays whole. */
+/* Wide-screen surround: reflect the actual outer edge, pixel for pixel.
+   The sharp 1920px artwork is a separate layer; its side edges are not masked.
+   All three backgrounds share one selected URL and the hero's bottom fade. */
 .hero-ambient{display:none;pointer-events:none}
 @media(min-width:1921px){
- .hero-ambient{display:block;position:absolute;inset:0;z-index:-3;width:100%;height:var(--hero-art-height);object-fit:cover;object-position:center center;filter:blur(32px) brightness(.66);transform:scale(1.055)}
- .hero-ambient:not([src]),.hero-ambient[hidden]{display:none}
- .hero-art{width:1920px;left:50%;right:auto;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+ .hero-ambient{
+  position:absolute;inset:0 0 auto;z-index:-3;height:var(--hero-art-height);
+  display:grid;grid-template-columns:minmax(0,1fr) 1920px minmax(0,1fr);
+  background:var(--hero-ambient-image,none) center top / 1920px 683px no-repeat;
+  /* Compatible fallback: blur the joined layer so there is no transparent seam. */
+  filter:blur(24px);
+ }
+ .hero-ambient:not([data-source]),.hero-ambient[hidden]{display:none}
+ .hero-art{width:min(1920px,100%);left:50%;right:auto;transform:translateX(-50%)}
+ .hero-reflection{position:relative;min-width:0;height:100%}
+ .hero-reflection-left{grid-column:1}
+ .hero-reflection-right{grid-column:3}
+ .hero-reflection::before{
+  content:"";position:absolute;inset:0;
+  background-image:var(--hero-ambient-image,none);background-size:1920px 683px;
+  background-repeat:repeat-x;transform:scaleX(-1);
+ }
+ .hero-reflection-left::before{background-position:left top}
+ .hero-reflection-right::before{background-position:right top}
+ /* Blurring the reflected backdrop in place preserves the top and outer edges.
+    The original stays sharp, even immediately next to the reflected strip. */
+ @supports ((backdrop-filter:blur(24px)) or (-webkit-backdrop-filter:blur(24px))){
+  .hero-ambient{filter:none}
+  .hero-reflection::after{
+   content:"";position:absolute;inset:0;
+   -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  }
+ }
 }
 
 /* The decorative floor enters behind the content, never above controls. */
