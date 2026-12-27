@@ -61,3 +61,14 @@ eigenständig formulierte Einzelfakten und Links auf offizielle Produktions-/
 Senderquellen zu genau zugeordneten Staffeln. Sie enthält keine übernommenen
 Artikeltexte, Bilder oder Streamingnachweise. Sie ist nicht als TVmaze-Rohdaten
 ausgegeben.
+
+## Historische TV-Archivcover (ab 0.5.5)
+
+`madb-cover-links.js` enthält getrennte, geprüfte TVmaze-CDN-Verweise (CC BY-SA
+4.0 für die Verweis-Metadaten, Bildrechte bleiben bei Dritten). Verweise sind an
+MADB-ID, Originaltitel, Start-/Enddatum und Folgenzahl gebunden. Geprüfte
+Serienmotive stammen von den jeweils verlinkten TVmaze-Serienseiten, nicht von
+MADB; ein Serienmotiv ist kein Nachweis eines spezifischen Staffelcovers.
+Direkte CDN-Einbindung: https://www.tvmaze.com/api#images . Kein Kopieren oder
+Spiegeln der Bilddateien. Die visuellen Zuordnungen verändern weder die MADB-
+Identität noch Folgen, Streamingangaben oder Nutzerdaten.

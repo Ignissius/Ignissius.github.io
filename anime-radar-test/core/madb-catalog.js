@@ -1,12 +1,14 @@
 // MADB TV archive, deliberately separate from TVmaze and streaming proofs.
 import {emptyProgress} from './availability-view.js';
+import {archivePoster} from './archive-covers.js?v=0.5.5';
+import {archiveCoverLinks} from '../data/madb-cover-links.js?v=0.5.5';
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const nonempty=s=>typeof s==='string'&&s.trim().length>0&&s.length<=1000;
 const releaseId=s=>typeof s==='string'&&/^C\d+$/.test(s);
 const positive=n=>Number.isSafeInteger(n)&&n>0&&n<=100000;
 const error=()=>Error('MADB-Katalog unvollständig oder ungültig.');
 const terms='https://github.com/mediaarts-db/dataset#12-データセットの権利';
-export function projectArchiveCatalog(manifest,parts){
+export function projectArchiveCatalog(manifest,parts,coverLinks=archiveCoverLinks){
  if(manifest?.schema!==1||manifest.source!=='madb'||manifest.terms!==terms||
     !/^\d+\.\d+\.\d+$/.test(manifest.version)||!validDate(manifest.releaseDate)||
     manifest.releaseUrl!=='https://github.com/mediaarts-db/dataset/releases/tag/'+manifest.version||
@@ -28,7 +30,7 @@ export function projectArchiveCatalog(manifest,parts){
    });
    rows.push({id:'madb:unit:'+r.id,seriesId:'madb:series:'+r.group,title:r.title,season:r.label,aliases:r.aliases,
      originalTitle:r.original,year:Number(r.start.slice(0,4)),type:'series',total:r.total,release:'complete',
-     progress:emptyProgress(),providers:[],streamingOffers:[],poster:null,quickLinks:[],notices:[],
+     progress:emptyProgress(),providers:[],streamingOffers:[],poster:archivePoster(r,coverLinks[r.id]),quickLinks:[],notices:[],
      source:'catalog',catalogSource:'madb',description:'',episodes,listed:episodes.length,passedDates:episodes.length,
      sourceUrl:'https://mediaarts-db.artmuseums.go.jp/id/'+r.id,checkedOn:manifest.releaseDate,
      sourceVersion:manifest.version,sourceTerms:terms,sourceReleaseUrl:manifest.releaseUrl,radarEligible:false});
