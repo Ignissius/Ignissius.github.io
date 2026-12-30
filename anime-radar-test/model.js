@@ -6,7 +6,7 @@ export const LANGS = [['jp','JP Original'],['deSub','GER SUB'],['deDub','GER DUB
 export const STATES = ['watch','seen','ignored'];
 export const TYPES = {series:'Serie',movie:'Film',ova:'OVA'};
 export const RELEASE = {airing:'Laufend',complete:'Abgeschlossen',upcoming:'Angekündigt',unknown:'Unbekannt'};
-export const emptyState = () => ({version:VERSION, catalogUpdates:null, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list', headerMode:'calendar', hideSeen:false}});
+export const emptyState = () => ({version:VERSION, catalogUpdates:null, personal:{}, catalogPersonal:emptyCatalogPersonal(), ignoredSeries:[], manual:[], settings:{demo:false, country:'DE', language:'deDub', reducedMotion:false, layout:'list', headerMode:'calendar', hideSeen:false, hideIgnored:true}});
 export const normalize = s => String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nonneg = x => Number.isSafeInteger(x)&&x>=0&&x<=100000;
 export const validTotal = x => x===null||(nonneg(x)&&x>0);
@@ -36,7 +36,7 @@ export function validateBackup(input){
   }
  }
  const s=input.settings??{},defaults=emptyState().settings;
- return {version:VERSION,catalogUpdates:normalizeCatalogUpdates(input.catalogUpdates),personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list',headerMode:normalizeHeaderMode(s.headerMode),hideSeen:s.hideSeen===true}};
+ return {version:VERSION,catalogUpdates:normalizeCatalogUpdates(input.catalogUpdates),personal,catalogPersonal,manual,ignoredSeries:[...new Set(input.ignoredSeries)],settings:{demo:typeof s.demo==='boolean'?s.demo:defaults.demo,country:s.country==='AT'?'AT':'DE',language:LANGS.some(([k])=>k===s.language)?s.language:defaults.language,reducedMotion:!!s.reducedMotion,layout:s.layout==='grid'?'grid':'list',headerMode:normalizeHeaderMode(s.headerMode),hideSeen:s.hideSeen===true,hideIgnored:typeof s.hideIgnored==='boolean'?s.hideIgnored:defaults.hideIgnored}};
 }
 const isCatalog=title=>title?.source==='catalog';
 const savedCatalog=(state,id)=>Object.hasOwn(state.catalogPersonal.units,id)?state.catalogPersonal.units[id]:{status:null,watched:[]};
@@ -118,7 +118,7 @@ export function toggleFilterSelection(selected,value,checked,options){
  return options.filter(key=>next.has(key));
 }
 export function visibleTitles(catalog,state,view,q='',type='all',release='all'){
- const eligible=catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'?(!state.settings.hideSeen||s!=='seen'):(view==='radar'?!s&&(isCatalog(a)?a.radarEligible:['airing','upcoming','complete'].includes(a.release)):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&filterMatches(type,a.type)&&filterMatches(release,a.release);});
+ const eligible=catalog.filter(a=>{const s=effectiveStatus(state,a);return (view==='catalog'?((!state.settings.hideSeen||s!=='seen')&&(state.settings.hideIgnored===false||s!=='ignored')):(view==='radar'?!s&&(isCatalog(a)?a.radarEligible:['airing','upcoming','complete'].includes(a.release)):s===({watchlist:'watch',seen:'seen',ignored:'ignored'})[view]))&&filterMatches(type,a.type)&&filterMatches(release,a.release);});
  const query=normalize(q),exact=a=>[a.title,a.season,...a.aliases].some(x=>normalize(x)===query);
  const realExact=query&&catalog.some(a=>isCatalog(a)&&exact(a));
  const baseTitle=query&&catalog.some(a=>isCatalog(a)&&normalize(a.title)===query);

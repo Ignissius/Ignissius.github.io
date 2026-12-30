@@ -791,6 +791,59 @@
       "year": 2019,
       "related": [],
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/620/1550756.jpg"
+    },
+    {
+      "id": "tvmaze:work:70010",
+      "title": "Odekake Kozame",
+      "aliases": [
+        "Little Shark's Outings",
+        "おでかけ子ザメ",
+        "Outgoing Baby Shark",
+        "小鲨鱼去郊游"
+      ],
+      "kind": "anime",
+      "year": 2023,
+      "related": [],
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/469/1174017.jpg"
+    },
+    {
+      "id": "tvmaze:work:52001",
+      "title": "Horimiya",
+      "aliases": [
+        "ホリミヤ"
+      ],
+      "kind": "anime",
+      "year": 2021,
+      "related": [],
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/284/710358.jpg"
+    },
+    {
+      "id": "tvmaze:work:62715",
+      "title": "Lycoris Recoil",
+      "aliases": [
+        "リコリス・リコイル",
+        "Liliowy odrzut"
+      ],
+      "kind": "anime",
+      "year": 2022,
+      "related": [],
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/508/1270678.jpg"
+    },
+    {
+      "id": "tvmaze:work:48450",
+      "title": "Jujutsu Kaisen",
+      "aliases": [
+        "呪術廻戦",
+        "Sorcery Fight",
+        "주술회전",
+        "Магическая битва",
+        "Магічна битва",
+        "JJK"
+      ],
+      "kind": "anime",
+      "year": 2020,
+      "related": [],
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/608/1521905.jpg"
     }
   ],
   "units": [
@@ -972,7 +1025,7 @@
       "total": 12,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2024-04-07",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633356.jpg"
     },
@@ -985,7 +1038,7 @@
       "total": 12,
       "release": "complete",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2024-09-29",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633357.jpg"
     },
@@ -995,10 +1048,10 @@
       "title": "Staffel 3",
       "aliases": [],
       "format": "series",
-      "total": null,
-      "release": "unknown",
+      "total": 12,
+      "release": "complete",
       "sourceNumber": 3,
-      "checkedOn": "2026-12-24",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-09-27",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633358.jpg"
     },
@@ -1110,7 +1163,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-07-02",
       "poster": null
     },
@@ -1123,7 +1176,7 @@
       "total": 14,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-28",
       "premiereDate": "2026-04-02",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/651/1628316.jpg"
     },
@@ -1136,7 +1189,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-28",
       "premiereDate": "2026-10-01",
       "poster": null
     },
@@ -1162,7 +1215,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-10-08",
       "poster": null
     },
@@ -1251,9 +1304,9 @@
       "aliases": [],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-10",
       "poster": null
     },
@@ -1264,9 +1317,9 @@
       "aliases": [],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-10",
       "poster": null
     },
@@ -1277,9 +1330,9 @@
       "aliases": [],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-10-09",
       "poster": null
     },
@@ -1292,7 +1345,7 @@
       "total": 11,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-10-09",
       "poster": null
     },
@@ -1355,9 +1408,9 @@
       "aliases": [],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-05",
       "poster": null
     },
@@ -1461,7 +1514,7 @@
       "total": null,
       "release": "airing",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-03",
       "poster": null
     },
@@ -1474,7 +1527,7 @@
       "total": null,
       "release": "airing",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-10-03",
       "poster": null
     },
@@ -1500,7 +1553,7 @@
       "total": 20,
       "release": "airing",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-03",
       "poster": null
     },
@@ -1526,7 +1579,7 @@
       "total": 24,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2021-04-10",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631495.jpg"
     },
@@ -1541,7 +1594,7 @@
       "total": 13,
       "release": "complete",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2023-01-07",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631496.jpg"
     },
@@ -1556,7 +1609,7 @@
       "total": 13,
       "release": "complete",
       "sourceNumber": 3,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2023-10-03",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631498.jpg"
     },
@@ -1571,7 +1624,7 @@
       "total": 13,
       "release": "complete",
       "sourceNumber": 4,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-02",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631499.jpg"
     },
@@ -1584,7 +1637,7 @@
       "total": 12,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2021-07-04",
       "poster": null
     },
@@ -1597,7 +1650,7 @@
       "total": null,
       "release": "airing",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-07",
       "poster": null
     },
@@ -1610,7 +1663,7 @@
       "total": 24,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2022-04-09",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/645/1613251.jpg"
     },
@@ -1623,7 +1676,7 @@
       "total": 24,
       "release": "unknown",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-04",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/645/1613250.jpg"
     },
@@ -1733,7 +1786,7 @@
       "total": 27,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2024-04-07",
       "poster": null
     },
@@ -1746,9 +1799,9 @@
       ],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-04-12",
       "poster": null
     },
@@ -1761,7 +1814,7 @@
       "total": 25,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2024-10-03",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/537/1344932.jpg"
     },
@@ -1772,9 +1825,9 @@
       "aliases": [],
       "format": "series",
       "total": null,
-      "release": "airing",
+      "release": "unknown",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-04",
       "poster": null
     },
@@ -1789,7 +1842,7 @@
       "total": 8,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2025-10-29",
       "poster": null
     },
@@ -1804,7 +1857,7 @@
       "total": 8,
       "release": "airing",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-12-23",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1621656.jpg"
     },
@@ -1880,9 +1933,9 @@
       "aliases": [],
       "format": "series",
       "total": 12,
-      "release": "airing",
+      "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-25",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-03",
       "poster": null
     },
@@ -1919,9 +1972,9 @@
       "aliases": [],
       "format": "series",
       "total": 12,
-      "release": "airing",
+      "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-30",
       "premiereDate": "2026-10-03",
       "poster": null
     },
@@ -1934,7 +1987,7 @@
       "total": 13,
       "release": "complete",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-28",
       "premiereDate": "2023-04-01",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371884.jpg"
     },
@@ -1949,7 +2002,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-28",
       "premiereDate": "2026-01-11",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371897.jpg"
     },
@@ -1975,7 +2028,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-26",
+      "checkedOn": "2026-12-28",
       "premiereDate": "2026-11-06",
       "poster": null
     },
@@ -1986,9 +2039,9 @@
       "aliases": [],
       "format": "series",
       "total": 18,
-      "release": "upcoming",
+      "release": "airing",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2026-12-27",
       "poster": null
     },
@@ -2001,7 +2054,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2019-01-12",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/256/640070.jpg"
     },
@@ -2014,7 +2067,7 @@
       "total": 12,
       "release": "complete",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2020-04-11",
       "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/256/640073.jpg"
     },
@@ -2029,7 +2082,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 3,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2022-04-08",
       "poster": null
     },
@@ -2042,7 +2095,7 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 1,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2019-07-05",
       "poster": null
     },
@@ -2057,7 +2110,7 @@
       "total": 11,
       "release": "complete",
       "sourceNumber": 2,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2021-01-14",
       "poster": null
     },
@@ -2072,7 +2125,7 @@
       "total": 22,
       "release": "complete",
       "sourceNumber": 3,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2022-07-10",
       "poster": null
     },
@@ -2087,8 +2140,101 @@
       "total": null,
       "release": "unknown",
       "sourceNumber": 4,
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "premiereDate": "2025-01-09",
+      "poster": null
+    },
+    {
+      "id": "tvmaze:unit:154807",
+      "workId": "tvmaze:work:70010",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "unknown",
+      "sourceNumber": 1,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2023-08-01",
+      "poster": null
+    },
+    {
+      "id": "tvmaze:unit:200673",
+      "workId": "tvmaze:work:70010",
+      "title": "Staffel 2",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "airing",
+      "sourceNumber": 2,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2026-04-12",
+      "poster": null
+    },
+    {
+      "id": "tvmaze:unit:116876",
+      "workId": "tvmaze:work:52001",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "unknown",
+      "sourceNumber": 1,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2021-01-09",
+      "poster": null
+    },
+    {
+      "id": "tvmaze:unit:140002",
+      "workId": "tvmaze:work:62715",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": null,
+      "release": "unknown",
+      "sourceNumber": 1,
+      "checkedOn": "2026-12-29",
+      "premiereDate": "2022-07-02",
+      "poster": null
+    },
+    {
+      "id": "tvmaze:unit:110494",
+      "workId": "tvmaze:work:48450",
+      "title": "Staffel 1",
+      "aliases": [],
+      "format": "series",
+      "total": 24,
+      "release": "complete",
+      "sourceNumber": 1,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2020-10-02",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/547/1367511.jpg"
+    },
+    {
+      "id": "tvmaze:unit:150918",
+      "workId": "tvmaze:work:48450",
+      "title": "Staffel 2",
+      "aliases": [],
+      "format": "series",
+      "total": 23,
+      "release": "complete",
+      "sourceNumber": 2,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2023-07-06",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/547/1367512.jpg"
+    },
+    {
+      "id": "tvmaze:unit:178526",
+      "workId": "tvmaze:work:48450",
+      "title": "Staffel 3 – Jujutsu Kaisen: The Culling Game",
+      "aliases": [
+        "Jujutsu Kaisen: The Culling Game"
+      ],
+      "format": "series",
+      "total": null,
+      "release": "unknown",
+      "sourceNumber": 3,
+      "checkedOn": "2026-12-30",
+      "premiereDate": "2026-01-08",
       "poster": null
     }
   ],
@@ -11731,6 +11877,1385 @@
       "number": 37,
       "kind": "regular",
       "airDate": "2026-06-25"
+    },
+    {
+      "id": "tvmaze:episode:2600462",
+      "unitId": "tvmaze:unit:154807",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2023-08-01"
+    },
+    {
+      "id": "tvmaze:episode:2617935",
+      "unitId": "tvmaze:unit:154807",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2023-08-08"
+    },
+    {
+      "id": "tvmaze:episode:2617936",
+      "unitId": "tvmaze:unit:154807",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2023-08-15"
+    },
+    {
+      "id": "tvmaze:episode:2617937",
+      "unitId": "tvmaze:unit:154807",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2023-08-22"
+    },
+    {
+      "id": "tvmaze:episode:2628224",
+      "unitId": "tvmaze:unit:154807",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2023-08-29"
+    },
+    {
+      "id": "tvmaze:episode:2628225",
+      "unitId": "tvmaze:unit:154807",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2023-09-05"
+    },
+    {
+      "id": "tvmaze:episode:2628226",
+      "unitId": "tvmaze:unit:154807",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2023-09-12"
+    },
+    {
+      "id": "tvmaze:episode:2628227",
+      "unitId": "tvmaze:unit:154807",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2023-09-19"
+    },
+    {
+      "id": "tvmaze:episode:2643923",
+      "unitId": "tvmaze:unit:154807",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2023-09-26"
+    },
+    {
+      "id": "tvmaze:episode:2643924",
+      "unitId": "tvmaze:unit:154807",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2023-10-03"
+    },
+    {
+      "id": "tvmaze:episode:2643925",
+      "unitId": "tvmaze:unit:154807",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2023-10-10"
+    },
+    {
+      "id": "tvmaze:episode:2643926",
+      "unitId": "tvmaze:unit:154807",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2023-10-17"
+    },
+    {
+      "id": "tvmaze:episode:2643927",
+      "unitId": "tvmaze:unit:154807",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2023-10-24"
+    },
+    {
+      "id": "tvmaze:episode:2643928",
+      "unitId": "tvmaze:unit:154807",
+      "number": 14,
+      "kind": "regular",
+      "airDate": "2023-10-31"
+    },
+    {
+      "id": "tvmaze:episode:2678575",
+      "unitId": "tvmaze:unit:154807",
+      "number": 15,
+      "kind": "regular",
+      "airDate": "2023-11-07"
+    },
+    {
+      "id": "tvmaze:episode:2678576",
+      "unitId": "tvmaze:unit:154807",
+      "number": 16,
+      "kind": "regular",
+      "airDate": "2023-11-14"
+    },
+    {
+      "id": "tvmaze:episode:2678577",
+      "unitId": "tvmaze:unit:154807",
+      "number": 17,
+      "kind": "regular",
+      "airDate": "2023-11-21"
+    },
+    {
+      "id": "tvmaze:episode:2678578",
+      "unitId": "tvmaze:unit:154807",
+      "number": 18,
+      "kind": "regular",
+      "airDate": "2023-11-28"
+    },
+    {
+      "id": "tvmaze:episode:2678579",
+      "unitId": "tvmaze:unit:154807",
+      "number": 19,
+      "kind": "regular",
+      "airDate": "2023-12-05"
+    },
+    {
+      "id": "tvmaze:episode:2678580",
+      "unitId": "tvmaze:unit:154807",
+      "number": 20,
+      "kind": "regular",
+      "airDate": "2023-12-12"
+    },
+    {
+      "id": "tvmaze:episode:2719139",
+      "unitId": "tvmaze:unit:154807",
+      "number": 21,
+      "kind": "regular",
+      "airDate": "2023-12-19"
+    },
+    {
+      "id": "tvmaze:episode:2719140",
+      "unitId": "tvmaze:unit:154807",
+      "number": 22,
+      "kind": "regular",
+      "airDate": "2023-12-26"
+    },
+    {
+      "id": "tvmaze:episode:2719141",
+      "unitId": "tvmaze:unit:154807",
+      "number": 23,
+      "kind": "regular",
+      "airDate": "2024-01-02"
+    },
+    {
+      "id": "tvmaze:episode:2719142",
+      "unitId": "tvmaze:unit:154807",
+      "number": 24,
+      "kind": "regular",
+      "airDate": "2024-01-05"
+    },
+    {
+      "id": "tvmaze:episode:2719143",
+      "unitId": "tvmaze:unit:154807",
+      "number": 25,
+      "kind": "regular",
+      "airDate": "2024-01-09"
+    },
+    {
+      "id": "tvmaze:episode:2719144",
+      "unitId": "tvmaze:unit:154807",
+      "number": 26,
+      "kind": "regular",
+      "airDate": "2024-01-12"
+    },
+    {
+      "id": "tvmaze:episode:2719145",
+      "unitId": "tvmaze:unit:154807",
+      "number": 27,
+      "kind": "regular",
+      "airDate": "2024-01-16"
+    },
+    {
+      "id": "tvmaze:episode:2719146",
+      "unitId": "tvmaze:unit:154807",
+      "number": 28,
+      "kind": "regular",
+      "airDate": "2024-01-19"
+    },
+    {
+      "id": "tvmaze:episode:2719147",
+      "unitId": "tvmaze:unit:154807",
+      "number": 29,
+      "kind": "regular",
+      "airDate": "2024-01-23"
+    },
+    {
+      "id": "tvmaze:episode:2719148",
+      "unitId": "tvmaze:unit:154807",
+      "number": 30,
+      "kind": "regular",
+      "airDate": "2024-01-26"
+    },
+    {
+      "id": "tvmaze:episode:2746147",
+      "unitId": "tvmaze:unit:154807",
+      "number": 31,
+      "kind": "regular",
+      "airDate": "2024-01-30"
+    },
+    {
+      "id": "tvmaze:episode:2746148",
+      "unitId": "tvmaze:unit:154807",
+      "number": 32,
+      "kind": "regular",
+      "airDate": "2024-02-02"
+    },
+    {
+      "id": "tvmaze:episode:2746149",
+      "unitId": "tvmaze:unit:154807",
+      "number": 33,
+      "kind": "regular",
+      "airDate": "2024-02-06"
+    },
+    {
+      "id": "tvmaze:episode:2746150",
+      "unitId": "tvmaze:unit:154807",
+      "number": 34,
+      "kind": "regular",
+      "airDate": "2024-02-09"
+    },
+    {
+      "id": "tvmaze:episode:2746151",
+      "unitId": "tvmaze:unit:154807",
+      "number": 35,
+      "kind": "regular",
+      "airDate": "2024-02-13"
+    },
+    {
+      "id": "tvmaze:episode:2746152",
+      "unitId": "tvmaze:unit:154807",
+      "number": 36,
+      "kind": "regular",
+      "airDate": "2024-02-16"
+    },
+    {
+      "id": "tvmaze:episode:2746153",
+      "unitId": "tvmaze:unit:154807",
+      "number": 37,
+      "kind": "regular",
+      "airDate": "2024-02-20"
+    },
+    {
+      "id": "tvmaze:episode:2746154",
+      "unitId": "tvmaze:unit:154807",
+      "number": 38,
+      "kind": "regular",
+      "airDate": "2024-02-23"
+    },
+    {
+      "id": "tvmaze:episode:2746155",
+      "unitId": "tvmaze:unit:154807",
+      "number": 39,
+      "kind": "regular",
+      "airDate": "2024-02-27"
+    },
+    {
+      "id": "tvmaze:episode:2746156",
+      "unitId": "tvmaze:unit:154807",
+      "number": 40,
+      "kind": "regular",
+      "airDate": "2024-03-01"
+    },
+    {
+      "id": "tvmaze:episode:2785929",
+      "unitId": "tvmaze:unit:154807",
+      "number": 41,
+      "kind": "regular",
+      "airDate": "2024-03-05"
+    },
+    {
+      "id": "tvmaze:episode:2785930",
+      "unitId": "tvmaze:unit:154807",
+      "number": 42,
+      "kind": "regular",
+      "airDate": "2024-03-08"
+    },
+    {
+      "id": "tvmaze:episode:2785931",
+      "unitId": "tvmaze:unit:154807",
+      "number": 43,
+      "kind": "regular",
+      "airDate": "2024-03-12"
+    },
+    {
+      "id": "tvmaze:episode:2785932",
+      "unitId": "tvmaze:unit:154807",
+      "number": 44,
+      "kind": "regular",
+      "airDate": "2024-03-15"
+    },
+    {
+      "id": "tvmaze:episode:2785933",
+      "unitId": "tvmaze:unit:154807",
+      "number": 45,
+      "kind": "regular",
+      "airDate": "2024-03-19"
+    },
+    {
+      "id": "tvmaze:episode:2785934",
+      "unitId": "tvmaze:unit:154807",
+      "number": 46,
+      "kind": "regular",
+      "airDate": "2024-03-22"
+    },
+    {
+      "id": "tvmaze:episode:2785935",
+      "unitId": "tvmaze:unit:154807",
+      "number": 47,
+      "kind": "regular",
+      "airDate": "2024-03-26"
+    },
+    {
+      "id": "tvmaze:episode:2785936",
+      "unitId": "tvmaze:unit:154807",
+      "number": 48,
+      "kind": "regular",
+      "airDate": "2024-03-29"
+    },
+    {
+      "id": "tvmaze:episode:2785937",
+      "unitId": "tvmaze:unit:154807",
+      "number": 49,
+      "kind": "regular",
+      "airDate": "2024-04-02"
+    },
+    {
+      "id": "tvmaze:episode:2785938",
+      "unitId": "tvmaze:unit:154807",
+      "number": 50,
+      "kind": "regular",
+      "airDate": "2024-04-05"
+    },
+    {
+      "id": "tvmaze:episode:2785939",
+      "unitId": "tvmaze:unit:154807",
+      "number": 51,
+      "kind": "regular",
+      "airDate": "2024-04-09"
+    },
+    {
+      "id": "tvmaze:episode:2785940",
+      "unitId": "tvmaze:unit:154807",
+      "number": 52,
+      "kind": "regular",
+      "airDate": "2024-04-12"
+    },
+    {
+      "id": "tvmaze:episode:2785941",
+      "unitId": "tvmaze:unit:154807",
+      "number": 53,
+      "kind": "regular",
+      "airDate": "2024-04-16"
+    },
+    {
+      "id": "tvmaze:episode:2785942",
+      "unitId": "tvmaze:unit:154807",
+      "number": 54,
+      "kind": "regular",
+      "airDate": "2024-04-19"
+    },
+    {
+      "id": "tvmaze:episode:2785943",
+      "unitId": "tvmaze:unit:154807",
+      "number": 55,
+      "kind": "regular",
+      "airDate": "2024-04-23"
+    },
+    {
+      "id": "tvmaze:episode:2838506",
+      "unitId": "tvmaze:unit:154807",
+      "number": 56,
+      "kind": "regular",
+      "airDate": "2024-04-26"
+    },
+    {
+      "id": "tvmaze:episode:2838507",
+      "unitId": "tvmaze:unit:154807",
+      "number": 57,
+      "kind": "regular",
+      "airDate": "2024-04-30"
+    },
+    {
+      "id": "tvmaze:episode:2838508",
+      "unitId": "tvmaze:unit:154807",
+      "number": 58,
+      "kind": "regular",
+      "airDate": "2024-05-03"
+    },
+    {
+      "id": "tvmaze:episode:2838509",
+      "unitId": "tvmaze:unit:154807",
+      "number": 59,
+      "kind": "regular",
+      "airDate": "2024-05-07"
+    },
+    {
+      "id": "tvmaze:episode:2838510",
+      "unitId": "tvmaze:unit:154807",
+      "number": 60,
+      "kind": "regular",
+      "airDate": "2024-05-10"
+    },
+    {
+      "id": "tvmaze:episode:3610500",
+      "unitId": "tvmaze:unit:200673",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2026-04-12"
+    },
+    {
+      "id": "tvmaze:episode:3610501",
+      "unitId": "tvmaze:unit:200673",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2026-04-19"
+    },
+    {
+      "id": "tvmaze:episode:3610502",
+      "unitId": "tvmaze:unit:200673",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2026-04-26"
+    },
+    {
+      "id": "tvmaze:episode:3618629",
+      "unitId": "tvmaze:unit:200673",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2026-05-03"
+    },
+    {
+      "id": "tvmaze:episode:3618630",
+      "unitId": "tvmaze:unit:200673",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2026-05-10"
+    },
+    {
+      "id": "tvmaze:episode:3620352",
+      "unitId": "tvmaze:unit:200673",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2026-05-17"
+    },
+    {
+      "id": "tvmaze:episode:3623689",
+      "unitId": "tvmaze:unit:200673",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2026-05-24"
+    },
+    {
+      "id": "tvmaze:episode:3637039",
+      "unitId": "tvmaze:unit:200673",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2026-05-31"
+    },
+    {
+      "id": "tvmaze:episode:3646557",
+      "unitId": "tvmaze:unit:200673",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2026-06-07"
+    },
+    {
+      "id": "tvmaze:episode:3649097",
+      "unitId": "tvmaze:unit:200673",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2026-06-14"
+    },
+    {
+      "id": "tvmaze:episode:3676271",
+      "unitId": "tvmaze:unit:200673",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2026-06-21"
+    },
+    {
+      "id": "tvmaze:episode:3676272",
+      "unitId": "tvmaze:unit:200673",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2026-06-28"
+    },
+    {
+      "id": "tvmaze:episode:3676273",
+      "unitId": "tvmaze:unit:200673",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2026-07-05"
+    },
+    {
+      "id": "tvmaze:episode:3676274",
+      "unitId": "tvmaze:unit:200673",
+      "number": 14,
+      "kind": "regular",
+      "airDate": "2026-07-12"
+    },
+    {
+      "id": "tvmaze:episode:3683159",
+      "unitId": "tvmaze:unit:200673",
+      "number": 15,
+      "kind": "regular",
+      "airDate": "2026-07-19"
+    },
+    {
+      "id": "tvmaze:episode:3706131",
+      "unitId": "tvmaze:unit:200673",
+      "number": 16,
+      "kind": "regular",
+      "airDate": "2026-07-26"
+    },
+    {
+      "id": "tvmaze:episode:3706132",
+      "unitId": "tvmaze:unit:200673",
+      "number": 17,
+      "kind": "regular",
+      "airDate": "2026-08-02"
+    },
+    {
+      "id": "tvmaze:episode:3706133",
+      "unitId": "tvmaze:unit:200673",
+      "number": 18,
+      "kind": "regular",
+      "airDate": "2026-08-09"
+    },
+    {
+      "id": "tvmaze:episode:3706134",
+      "unitId": "tvmaze:unit:200673",
+      "number": 19,
+      "kind": "regular",
+      "airDate": "2026-08-16"
+    },
+    {
+      "id": "tvmaze:episode:3758949",
+      "unitId": "tvmaze:unit:200673",
+      "number": 20,
+      "kind": "regular",
+      "airDate": "2026-08-23"
+    },
+    {
+      "id": "tvmaze:episode:3758950",
+      "unitId": "tvmaze:unit:200673",
+      "number": 21,
+      "kind": "regular",
+      "airDate": "2026-08-30"
+    },
+    {
+      "id": "tvmaze:episode:3873518",
+      "unitId": "tvmaze:unit:200673",
+      "number": 22,
+      "kind": "regular",
+      "airDate": "2026-09-06"
+    },
+    {
+      "id": "tvmaze:episode:3873519",
+      "unitId": "tvmaze:unit:200673",
+      "number": 23,
+      "kind": "regular",
+      "airDate": "2026-09-13"
+    },
+    {
+      "id": "tvmaze:episode:3873520",
+      "unitId": "tvmaze:unit:200673",
+      "number": 24,
+      "kind": "regular",
+      "airDate": "2026-09-20"
+    },
+    {
+      "id": "tvmaze:episode:3873521",
+      "unitId": "tvmaze:unit:200673",
+      "number": 25,
+      "kind": "regular",
+      "airDate": "2026-09-27"
+    },
+    {
+      "id": "tvmaze:episode:3873522",
+      "unitId": "tvmaze:unit:200673",
+      "number": 26,
+      "kind": "regular",
+      "airDate": "2026-10-04"
+    },
+    {
+      "id": "tvmaze:episode:3873523",
+      "unitId": "tvmaze:unit:200673",
+      "number": 27,
+      "kind": "regular",
+      "airDate": "2026-10-11"
+    },
+    {
+      "id": "tvmaze:episode:3873524",
+      "unitId": "tvmaze:unit:200673",
+      "number": 28,
+      "kind": "regular",
+      "airDate": "2026-10-18"
+    },
+    {
+      "id": "tvmaze:episode:3873525",
+      "unitId": "tvmaze:unit:200673",
+      "number": 29,
+      "kind": "regular",
+      "airDate": "2026-10-25"
+    },
+    {
+      "id": "tvmaze:episode:3873526",
+      "unitId": "tvmaze:unit:200673",
+      "number": 30,
+      "kind": "regular",
+      "airDate": "2026-11-01"
+    },
+    {
+      "id": "tvmaze:episode:3873527",
+      "unitId": "tvmaze:unit:200673",
+      "number": 31,
+      "kind": "regular",
+      "airDate": "2026-11-08"
+    },
+    {
+      "id": "tvmaze:episode:3873528",
+      "unitId": "tvmaze:unit:200673",
+      "number": 32,
+      "kind": "regular",
+      "airDate": "2026-11-15"
+    },
+    {
+      "id": "tvmaze:episode:3873529",
+      "unitId": "tvmaze:unit:200673",
+      "number": 33,
+      "kind": "regular",
+      "airDate": "2026-11-22"
+    },
+    {
+      "id": "tvmaze:episode:3873530",
+      "unitId": "tvmaze:unit:200673",
+      "number": 34,
+      "kind": "regular",
+      "airDate": "2026-11-29"
+    },
+    {
+      "id": "tvmaze:episode:3873531",
+      "unitId": "tvmaze:unit:200673",
+      "number": 35,
+      "kind": "regular",
+      "airDate": "2026-12-06"
+    },
+    {
+      "id": "tvmaze:episode:3873532",
+      "unitId": "tvmaze:unit:200673",
+      "number": 36,
+      "kind": "regular",
+      "airDate": "2026-12-13"
+    },
+    {
+      "id": "tvmaze:episode:3873533",
+      "unitId": "tvmaze:unit:200673",
+      "number": 37,
+      "kind": "regular",
+      "airDate": "2026-12-20"
+    },
+    {
+      "id": "tvmaze:episode:3873517",
+      "unitId": "tvmaze:unit:200673",
+      "number": 38,
+      "kind": "regular",
+      "airDate": "2026-12-27"
+    },
+    {
+      "id": "tvmaze:episode:3873535",
+      "unitId": "tvmaze:unit:200673",
+      "number": 39,
+      "kind": "regular",
+      "airDate": "2027-01-03"
+    },
+    {
+      "id": "tvmaze:episode:3873536",
+      "unitId": "tvmaze:unit:200673",
+      "number": 40,
+      "kind": "regular",
+      "airDate": "2027-01-10"
+    },
+    {
+      "id": "tvmaze:episode:1972311",
+      "unitId": "tvmaze:unit:116876",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2021-01-09"
+    },
+    {
+      "id": "tvmaze:episode:1999255",
+      "unitId": "tvmaze:unit:116876",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2021-01-16"
+    },
+    {
+      "id": "tvmaze:episode:1999256",
+      "unitId": "tvmaze:unit:116876",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2021-01-23"
+    },
+    {
+      "id": "tvmaze:episode:1999257",
+      "unitId": "tvmaze:unit:116876",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2021-01-30"
+    },
+    {
+      "id": "tvmaze:episode:2005423",
+      "unitId": "tvmaze:unit:116876",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2021-02-06"
+    },
+    {
+      "id": "tvmaze:episode:2005424",
+      "unitId": "tvmaze:unit:116876",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2021-02-13"
+    },
+    {
+      "id": "tvmaze:episode:2005425",
+      "unitId": "tvmaze:unit:116876",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2021-02-20"
+    },
+    {
+      "id": "tvmaze:episode:2005426",
+      "unitId": "tvmaze:unit:116876",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2021-02-27"
+    },
+    {
+      "id": "tvmaze:episode:2005427",
+      "unitId": "tvmaze:unit:116876",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2021-03-06"
+    },
+    {
+      "id": "tvmaze:episode:2005428",
+      "unitId": "tvmaze:unit:116876",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2021-03-13"
+    },
+    {
+      "id": "tvmaze:episode:2005429",
+      "unitId": "tvmaze:unit:116876",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2021-03-20"
+    },
+    {
+      "id": "tvmaze:episode:2005430",
+      "unitId": "tvmaze:unit:116876",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2021-03-27"
+    },
+    {
+      "id": "tvmaze:episode:2005431",
+      "unitId": "tvmaze:unit:116876",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2021-04-03"
+    },
+    {
+      "id": "tvmaze:episode:2352697",
+      "unitId": "tvmaze:unit:140002",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2022-07-02"
+    },
+    {
+      "id": "tvmaze:episode:2356455",
+      "unitId": "tvmaze:unit:140002",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2022-07-09"
+    },
+    {
+      "id": "tvmaze:episode:2356456",
+      "unitId": "tvmaze:unit:140002",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2022-07-16"
+    },
+    {
+      "id": "tvmaze:episode:2356457",
+      "unitId": "tvmaze:unit:140002",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2022-07-23"
+    },
+    {
+      "id": "tvmaze:episode:2356458",
+      "unitId": "tvmaze:unit:140002",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2022-07-30"
+    },
+    {
+      "id": "tvmaze:episode:2356459",
+      "unitId": "tvmaze:unit:140002",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2022-08-06"
+    },
+    {
+      "id": "tvmaze:episode:2356460",
+      "unitId": "tvmaze:unit:140002",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2022-08-13"
+    },
+    {
+      "id": "tvmaze:episode:2356461",
+      "unitId": "tvmaze:unit:140002",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2022-08-20"
+    },
+    {
+      "id": "tvmaze:episode:2356462",
+      "unitId": "tvmaze:unit:140002",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2022-08-27"
+    },
+    {
+      "id": "tvmaze:episode:2356463",
+      "unitId": "tvmaze:unit:140002",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2022-09-03"
+    },
+    {
+      "id": "tvmaze:episode:2356464",
+      "unitId": "tvmaze:unit:140002",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2022-09-10"
+    },
+    {
+      "id": "tvmaze:episode:2356465",
+      "unitId": "tvmaze:unit:140002",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2022-09-17"
+    },
+    {
+      "id": "tvmaze:episode:2356466",
+      "unitId": "tvmaze:unit:140002",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2022-09-24"
+    },
+    {
+      "id": "tvmaze:episode:3873305",
+      "unitId": "tvmaze:unit:209997",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2026-12-27"
+    },
+    {
+      "id": "tvmaze:episode:3873306",
+      "unitId": "tvmaze:unit:209997",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2027-01-08"
+    },
+    {
+      "id": "tvmaze:episode:3873307",
+      "unitId": "tvmaze:unit:209997",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2027-01-15"
+    },
+    {
+      "id": "tvmaze:episode:3873308",
+      "unitId": "tvmaze:unit:209997",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2027-01-22"
+    },
+    {
+      "id": "tvmaze:episode:3873309",
+      "unitId": "tvmaze:unit:209997",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2027-01-29"
+    },
+    {
+      "id": "tvmaze:episode:3873310",
+      "unitId": "tvmaze:unit:209997",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2027-02-05"
+    },
+    {
+      "id": "tvmaze:episode:3873311",
+      "unitId": "tvmaze:unit:209997",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2027-02-12"
+    },
+    {
+      "id": "tvmaze:episode:3873312",
+      "unitId": "tvmaze:unit:209997",
+      "number": 14,
+      "kind": "regular",
+      "airDate": "2027-02-19"
+    },
+    {
+      "id": "tvmaze:episode:3873313",
+      "unitId": "tvmaze:unit:209997",
+      "number": 15,
+      "kind": "regular",
+      "airDate": "2027-02-26"
+    },
+    {
+      "id": "tvmaze:episode:3873314",
+      "unitId": "tvmaze:unit:209997",
+      "number": 16,
+      "kind": "regular",
+      "airDate": "2027-03-05"
+    },
+    {
+      "id": "tvmaze:episode:3873315",
+      "unitId": "tvmaze:unit:209997",
+      "number": 17,
+      "kind": "regular",
+      "airDate": "2027-03-12"
+    },
+    {
+      "id": "tvmaze:episode:3873316",
+      "unitId": "tvmaze:unit:209997",
+      "number": 18,
+      "kind": "regular",
+      "airDate": "2027-03-19"
+    },
+    {
+      "id": "tvmaze:episode:1928857",
+      "unitId": "tvmaze:unit:110494",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2020-10-02"
+    },
+    {
+      "id": "tvmaze:episode:1942851",
+      "unitId": "tvmaze:unit:110494",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2020-10-09"
+    },
+    {
+      "id": "tvmaze:episode:1942852",
+      "unitId": "tvmaze:unit:110494",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2020-10-16"
+    },
+    {
+      "id": "tvmaze:episode:1942853",
+      "unitId": "tvmaze:unit:110494",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2020-10-23"
+    },
+    {
+      "id": "tvmaze:episode:1942854",
+      "unitId": "tvmaze:unit:110494",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2020-10-30"
+    },
+    {
+      "id": "tvmaze:episode:1942855",
+      "unitId": "tvmaze:unit:110494",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2020-11-06"
+    },
+    {
+      "id": "tvmaze:episode:1942856",
+      "unitId": "tvmaze:unit:110494",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2020-11-13"
+    },
+    {
+      "id": "tvmaze:episode:1942857",
+      "unitId": "tvmaze:unit:110494",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2020-11-20"
+    },
+    {
+      "id": "tvmaze:episode:1942858",
+      "unitId": "tvmaze:unit:110494",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2020-11-27"
+    },
+    {
+      "id": "tvmaze:episode:1942859",
+      "unitId": "tvmaze:unit:110494",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2020-12-04"
+    },
+    {
+      "id": "tvmaze:episode:1942860",
+      "unitId": "tvmaze:unit:110494",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2020-12-11"
+    },
+    {
+      "id": "tvmaze:episode:1942861",
+      "unitId": "tvmaze:unit:110494",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2020-12-18"
+    },
+    {
+      "id": "tvmaze:episode:1942862",
+      "unitId": "tvmaze:unit:110494",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2020-12-25"
+    },
+    {
+      "id": "tvmaze:episode:1993622",
+      "unitId": "tvmaze:unit:110494",
+      "number": 14,
+      "kind": "regular",
+      "airDate": "2021-01-15"
+    },
+    {
+      "id": "tvmaze:episode:1993623",
+      "unitId": "tvmaze:unit:110494",
+      "number": 15,
+      "kind": "regular",
+      "airDate": "2021-01-22"
+    },
+    {
+      "id": "tvmaze:episode:1993624",
+      "unitId": "tvmaze:unit:110494",
+      "number": 16,
+      "kind": "regular",
+      "airDate": "2021-01-29"
+    },
+    {
+      "id": "tvmaze:episode:1993625",
+      "unitId": "tvmaze:unit:110494",
+      "number": 17,
+      "kind": "regular",
+      "airDate": "2021-02-05"
+    },
+    {
+      "id": "tvmaze:episode:1993626",
+      "unitId": "tvmaze:unit:110494",
+      "number": 18,
+      "kind": "regular",
+      "airDate": "2021-02-12"
+    },
+    {
+      "id": "tvmaze:episode:1942868",
+      "unitId": "tvmaze:unit:110494",
+      "number": 19,
+      "kind": "regular",
+      "airDate": "2021-02-19"
+    },
+    {
+      "id": "tvmaze:episode:1942869",
+      "unitId": "tvmaze:unit:110494",
+      "number": 20,
+      "kind": "regular",
+      "airDate": "2021-02-26"
+    },
+    {
+      "id": "tvmaze:episode:1942870",
+      "unitId": "tvmaze:unit:110494",
+      "number": 21,
+      "kind": "regular",
+      "airDate": "2021-03-05"
+    },
+    {
+      "id": "tvmaze:episode:1944246",
+      "unitId": "tvmaze:unit:110494",
+      "number": 22,
+      "kind": "regular",
+      "airDate": "2021-03-12"
+    },
+    {
+      "id": "tvmaze:episode:1944247",
+      "unitId": "tvmaze:unit:110494",
+      "number": 23,
+      "kind": "regular",
+      "airDate": "2021-03-19"
+    },
+    {
+      "id": "tvmaze:episode:1944248",
+      "unitId": "tvmaze:unit:110494",
+      "number": 24,
+      "kind": "regular",
+      "airDate": "2021-03-26"
+    },
+    {
+      "id": "tvmaze:episode:2526276",
+      "unitId": "tvmaze:unit:150918",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2023-07-06"
+    },
+    {
+      "id": "tvmaze:episode:2589542",
+      "unitId": "tvmaze:unit:150918",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2023-07-13"
+    },
+    {
+      "id": "tvmaze:episode:2589543",
+      "unitId": "tvmaze:unit:150918",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2023-07-20"
+    },
+    {
+      "id": "tvmaze:episode:2589544",
+      "unitId": "tvmaze:unit:150918",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2023-07-27"
+    },
+    {
+      "id": "tvmaze:episode:2589545",
+      "unitId": "tvmaze:unit:150918",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2023-08-03"
+    },
+    {
+      "id": "tvmaze:episode:2613115",
+      "unitId": "tvmaze:unit:150918",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2023-08-31"
+    },
+    {
+      "id": "tvmaze:episode:2613116",
+      "unitId": "tvmaze:unit:150918",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2023-09-07"
+    },
+    {
+      "id": "tvmaze:episode:2613117",
+      "unitId": "tvmaze:unit:150918",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2023-09-14"
+    },
+    {
+      "id": "tvmaze:episode:2613118",
+      "unitId": "tvmaze:unit:150918",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2023-09-21"
+    },
+    {
+      "id": "tvmaze:episode:2613119",
+      "unitId": "tvmaze:unit:150918",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2023-09-28"
+    },
+    {
+      "id": "tvmaze:episode:2652474",
+      "unitId": "tvmaze:unit:150918",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2023-10-05"
+    },
+    {
+      "id": "tvmaze:episode:2652475",
+      "unitId": "tvmaze:unit:150918",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2023-10-12"
+    },
+    {
+      "id": "tvmaze:episode:2652476",
+      "unitId": "tvmaze:unit:150918",
+      "number": 13,
+      "kind": "regular",
+      "airDate": "2023-10-19"
+    },
+    {
+      "id": "tvmaze:episode:2652477",
+      "unitId": "tvmaze:unit:150918",
+      "number": 14,
+      "kind": "regular",
+      "airDate": "2023-10-26"
+    },
+    {
+      "id": "tvmaze:episode:2652478",
+      "unitId": "tvmaze:unit:150918",
+      "number": 15,
+      "kind": "regular",
+      "airDate": "2023-11-02"
+    },
+    {
+      "id": "tvmaze:episode:2652479",
+      "unitId": "tvmaze:unit:150918",
+      "number": 16,
+      "kind": "regular",
+      "airDate": "2023-11-09"
+    },
+    {
+      "id": "tvmaze:episode:2652480",
+      "unitId": "tvmaze:unit:150918",
+      "number": 17,
+      "kind": "regular",
+      "airDate": "2023-11-16"
+    },
+    {
+      "id": "tvmaze:episode:2652481",
+      "unitId": "tvmaze:unit:150918",
+      "number": 18,
+      "kind": "regular",
+      "airDate": "2023-11-23"
+    },
+    {
+      "id": "tvmaze:episode:2652482",
+      "unitId": "tvmaze:unit:150918",
+      "number": 19,
+      "kind": "regular",
+      "airDate": "2023-11-30"
+    },
+    {
+      "id": "tvmaze:episode:2652483",
+      "unitId": "tvmaze:unit:150918",
+      "number": 20,
+      "kind": "regular",
+      "airDate": "2023-12-07"
+    },
+    {
+      "id": "tvmaze:episode:2652484",
+      "unitId": "tvmaze:unit:150918",
+      "number": 21,
+      "kind": "regular",
+      "airDate": "2023-12-14"
+    },
+    {
+      "id": "tvmaze:episode:2652485",
+      "unitId": "tvmaze:unit:150918",
+      "number": 22,
+      "kind": "regular",
+      "airDate": "2023-12-21"
+    },
+    {
+      "id": "tvmaze:episode:2652486",
+      "unitId": "tvmaze:unit:150918",
+      "number": 23,
+      "kind": "regular",
+      "airDate": "2023-12-28"
+    },
+    {
+      "id": "tvmaze:episode:3452092",
+      "unitId": "tvmaze:unit:178526",
+      "number": 1,
+      "kind": "regular",
+      "airDate": "2026-01-08"
+    },
+    {
+      "id": "tvmaze:episode:3454090",
+      "unitId": "tvmaze:unit:178526",
+      "number": 2,
+      "kind": "regular",
+      "airDate": "2026-01-08"
+    },
+    {
+      "id": "tvmaze:episode:3454091",
+      "unitId": "tvmaze:unit:178526",
+      "number": 3,
+      "kind": "regular",
+      "airDate": "2026-01-15"
+    },
+    {
+      "id": "tvmaze:episode:3454092",
+      "unitId": "tvmaze:unit:178526",
+      "number": 4,
+      "kind": "regular",
+      "airDate": "2026-01-22"
+    },
+    {
+      "id": "tvmaze:episode:3454093",
+      "unitId": "tvmaze:unit:178526",
+      "number": 5,
+      "kind": "regular",
+      "airDate": "2026-01-29"
+    },
+    {
+      "id": "tvmaze:episode:3454094",
+      "unitId": "tvmaze:unit:178526",
+      "number": 6,
+      "kind": "regular",
+      "airDate": "2026-02-05"
+    },
+    {
+      "id": "tvmaze:episode:3454095",
+      "unitId": "tvmaze:unit:178526",
+      "number": 7,
+      "kind": "regular",
+      "airDate": "2026-02-12"
+    },
+    {
+      "id": "tvmaze:episode:3454096",
+      "unitId": "tvmaze:unit:178526",
+      "number": 8,
+      "kind": "regular",
+      "airDate": "2026-02-26"
+    },
+    {
+      "id": "tvmaze:episode:3454097",
+      "unitId": "tvmaze:unit:178526",
+      "number": 9,
+      "kind": "regular",
+      "airDate": "2026-03-05"
+    },
+    {
+      "id": "tvmaze:episode:3454098",
+      "unitId": "tvmaze:unit:178526",
+      "number": 10,
+      "kind": "regular",
+      "airDate": "2026-03-12"
+    },
+    {
+      "id": "tvmaze:episode:3454099",
+      "unitId": "tvmaze:unit:178526",
+      "number": 11,
+      "kind": "regular",
+      "airDate": "2026-03-19"
+    },
+    {
+      "id": "tvmaze:episode:3454100",
+      "unitId": "tvmaze:unit:178526",
+      "number": 12,
+      "kind": "regular",
+      "airDate": "2026-03-26"
     }
   ],
   "mappings": [
@@ -27043,6 +28568,2086 @@
       "identity": "source-id",
       "evidence": "https://www.tvmaze.com/seasons/178635 (api)",
       "checkedOn": "2026-12-27"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "70010",
+      "entity": "work",
+      "targetId": "tvmaze:work:70010",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/70010 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2600462",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2600462",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2600462 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2617935",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2617935",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2617935 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2617936",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2617936",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2617936 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2617937",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2617937",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2617937 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2628224",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2628224",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2628224 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2628225",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2628225",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2628225 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2628226",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2628226",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2628226 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2628227",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2628227",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2628227 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643923",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643923",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643923 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643924",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643924",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643924 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643925",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643925",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643925 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643926",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643926",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643926 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643927",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643927",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643927 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2643928",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2643928",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2643928 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678575",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678575",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678575 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678576",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678576",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678576 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678577",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678577",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678577 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678578",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678578",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678578 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678579",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678579",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678579 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2678580",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2678580",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2678580 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719139",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719139",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719139 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719140",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719140",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719140 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719141",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719141",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719141 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719142",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719142",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719142 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719143",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719143",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719143 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719144",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719144",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719144 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719145",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719145",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719145 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719146",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719146",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719146 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719147",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719147",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719147 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2719148",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2719148",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2719148 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746147",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746147",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746147 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746148",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746148",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746148 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746149",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746149",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746149 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746150",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746150",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746150 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746151",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746151",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746151 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746152",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746152",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746152 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746153",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746153",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746153 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746154",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746154",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746154 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746155",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746155",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746155 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2746156",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2746156",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2746156 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785929",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785929",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785929 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785930",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785930",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785930 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785931",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785931",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785931 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785932",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785932",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785932 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785933",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785933",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785933 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785934",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785934",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785934 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785935",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785935",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785935 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785936",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785936",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785936 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785937",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785937",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785937 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785938",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785938",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785938 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785939",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785939",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785939 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785940",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785940",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785940 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785941",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785941",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785941 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785942",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785942",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785942 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2785943",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2785943",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2785943 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2838506",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2838506",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2838506 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2838507",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2838507",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2838507 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2838508",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2838508",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2838508 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2838509",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2838509",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2838509 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2838510",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2838510",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2838510 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "154807",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:154807",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/154807 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3610500",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3610500",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3610500 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3610501",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3610501",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3610501 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3610502",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3610502",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3610502 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3618629",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3618629",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3618629 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3618630",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3618630",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3618630 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3620352",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3620352",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3620352 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3623689",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3623689",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3623689 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3637039",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3637039",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3637039 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3646557",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3646557",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3646557 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3649097",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3649097",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3649097 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3676271",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3676271",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3676271 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3676272",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3676272",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3676272 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3676273",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3676273",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3676273 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3676274",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3676274",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3676274 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3683159",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3683159",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3683159 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3706131",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3706131",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3706131 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3706132",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3706132",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3706132 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3706133",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3706133",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3706133 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3706134",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3706134",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3706134 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3758949",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3758949",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3758949 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3758950",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3758950",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3758950 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873518",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873518",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873518 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873519",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873519",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873519 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873520",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873520",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873520 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873521",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873521",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873521 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873522",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873522",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873522 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873523",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873523",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873523 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873524",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873524",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873524 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873525",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873525",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873525 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873526",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873526",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873526 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873527",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873527",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873527 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873528",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873528",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873528 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873529",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873529",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873529 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873530",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873530",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873530 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873531",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873531",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873531 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873532",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873532",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873532 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873533",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873533",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873533 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873517",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873517",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873517 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873535",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873535",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873535 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873536",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873536",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873536 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "200673",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:200673",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/200673 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "52001",
+      "entity": "work",
+      "targetId": "tvmaze:work:52001",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/52001 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1972311",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1972311",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1972311 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1999255",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1999255",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1999255 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1999256",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1999256",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1999256 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1999257",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1999257",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1999257 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005423",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005423",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005423 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005424",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005424",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005424 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005425",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005425",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005425 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005426",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005426",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005426 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005427",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005427",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005427 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005428",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005428",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005428 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005429",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005429",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005429 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005430",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005430",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005430 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2005431",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2005431",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2005431 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "116876",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:116876",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/116876 (api)",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "62715",
+      "entity": "work",
+      "targetId": "tvmaze:work:62715",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/62715 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2352697",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2352697",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2352697 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356455",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356455",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356455 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356456",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356456",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356456 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356457",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356457",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356457 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356458",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356458",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356458 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356459",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356459",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356459 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356460",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356460",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356460 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356461",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356461",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356461 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356462",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356462",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356462 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356463",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356463",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356463 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356464",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356464",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356464 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356465",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356465",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356465 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2356466",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2356466",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2356466 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "140002",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:140002",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/140002 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873305",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873305",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873305 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873306",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873306",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873306 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873307",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873307",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873307 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873308",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873308",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873308 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873309",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873309",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873309 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873310",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873310",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873310 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873311",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873311",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873311 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873312",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873312",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873312 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873313",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873313",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873313 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873314",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873314",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873314 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873315",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873315",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873315 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3873316",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3873316",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3873316 (api)",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "show",
+      "externalId": "48450",
+      "entity": "work",
+      "targetId": "tvmaze:work:48450",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/shows/48450 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1928857",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1928857",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1928857 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942851",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942851",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942851 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942852",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942852",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942852 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942853",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942853",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942853 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942854",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942854",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942854 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942855",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942855",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942855 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942856",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942856",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942856 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942857",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942857",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942857 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942858",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942858",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942858 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942859",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942859",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942859 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942860",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942860",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942860 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942861",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942861",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942861 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942862",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942862",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942862 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1993622",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1993622",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1993622 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1993623",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1993623",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1993623 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1993624",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1993624",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1993624 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1993625",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1993625",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1993625 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1993626",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1993626",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1993626 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942868",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942868",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942868 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942869",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942869",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942869 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1942870",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1942870",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1942870 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1944246",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1944246",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1944246 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1944247",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1944247",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1944247 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "1944248",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:1944248",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/1944248 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "110494",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:110494",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/110494 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2526276",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2526276",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2526276 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2589542",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2589542",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2589542 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2589543",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2589543",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2589543 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2589544",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2589544",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2589544 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2589545",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2589545",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2589545 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2613115",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2613115",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2613115 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2613116",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2613116",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2613116 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2613117",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2613117",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2613117 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2613118",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2613118",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2613118 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2613119",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2613119",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2613119 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652474",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652474",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652474 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652475",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652475",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652475 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652476",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652476",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652476 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652477",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652477",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652477 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652478",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652478",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652478 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652479",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652479",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652479 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652480",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652480",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652480 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652481",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652481",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652481 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652482",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652482",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652482 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652483",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652483",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652483 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652484",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652484",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652484 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652485",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652485",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652485 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "2652486",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:2652486",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/2652486 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "150918",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:150918",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/150918 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3452092",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3452092",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3452092 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454090",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454090",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454090 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454091",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454091",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454091 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454092",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454092",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454092 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454093",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454093",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454093 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454094",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454094",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454094 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454095",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454095",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454095 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454096",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454096",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454096 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454097",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454097",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454097 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454098",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454098",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454098 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454099",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454099",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454099 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "episode",
+      "externalId": "3454100",
+      "entity": "episode",
+      "targetId": "tvmaze:episode:3454100",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/episodes/3454100 (api)",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "source": "tvmaze",
+      "resource": "season",
+      "externalId": "178526",
+      "entity": "unit",
+      "targetId": "tvmaze:unit:178526",
+      "identity": "source-id",
+      "evidence": "https://www.tvmaze.com/seasons/178526 (api)",
+      "checkedOn": "2026-12-30"
     }
   ],
   "offers": [],
@@ -27053,7 +30658,7 @@
     "attribution": "TVmaze",
     "licenseUrl": "https://www.tvmaze.com/api#licensing",
     "origin": "api",
-    "checkedOn": "2026-12-27",
+    "checkedOn": "2026-12-30",
     "previewOnly": true
   }
 }
