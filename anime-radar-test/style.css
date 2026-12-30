@@ -351,8 +351,7 @@ html{scroll-padding-top:var(--nav-offset)}
 .footer-links{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .footer-links a{padding:7px 3px;color:var(--text);text-decoration:none}
 .footer-links a:hover,.footer-links a:focus-visible{color:var(--accent);text-decoration:underline}
-.footer-count,.footer-credits{margin:0;line-height:1.55}
-.footer-count[hidden]{display:none}
+.footer-credits{margin:0;line-height:1.55}
 .footer-credits{font-size:11px}
 .footer-credits a{color:var(--muted)}
 .site-info-dialog{width:min(720px,calc(100% - 24px));max-height:85dvh;overflow:auto}
