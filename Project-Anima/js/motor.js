@@ -76,7 +76,7 @@ class Motor{
   }
   this.lastPose=R.sanitize(pose);return this.lastPose;
  }
- snapshot(now){return{version:'0.2.0',pose:{...this.base},renderedPose:{...this.lastPose},lastBlinkSeconds:this.lastBlink===null?null:Math.max(0,(now-this.lastBlink)/1000),running:this.running,reflex:this.reflex,idle:this.idle};}
+ snapshot(now){return{version:'0.2.1',pose:{...this.base},renderedPose:{...this.lastPose},lastBlinkSeconds:this.lastBlink===null?null:Math.max(0,(now-this.lastBlink)/1000),running:this.running,reflex:this.reflex,idle:this.idle};}
 }
 return {Motor,validate,blinkEnvelope};
 });

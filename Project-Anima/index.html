@@ -2,14 +2,14 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Project Anima · Facial Rig 0.2.0</title><link rel="stylesheet" href="style.css"></head>
+<title>Project Anima · Facial Rig 0.2.1</title><link rel="stylesheet" href="style.css?v=0.2.1"></head>
 <body><main>
-<header class="topbar"><div><h1>Project Anima</h1><p>Development Lab <span>·</span> Facial Rig v1</p></div><div class="top-status"><span>Offline</span><strong>0.2.0</strong></div></header>
+<header class="topbar"><div><h1>Project Anima</h1><p>Development Lab <span>·</span> Facial Rig v1</p></div><div class="top-status"><span>Offline</span><strong>0.2.1</strong></div></header>
 <div class="layout">
 <section class="panel stage" aria-label="Avatar-Vorschau">
  <div class="section-head"><div><h2>Avatar</h2><p id="backend">Renderer wird geladen …</p></div><button id="demo" class="primary">▶ Mimik-Demo</button></div>
  <div class="canvas-wrap"><canvas id="canvas" width="600" height="700" aria-label="Animierte Anime-Figur mit deformierbarem Gesichtsmesh"></canvas><div class="dialogue" id="dialogue" aria-live="polite"></div></div>
- <div class="viewport-controls"><label><input id="mesh" type="checkbox"> Mesh</label><label><input id="weights" type="checkbox"> Muskeleinfluss</label><label><input id="glasses" type="checkbox"> Brille</label></div>
+ <div class="viewport-controls"><label class="framing-label">Kamera <select id="framing" aria-label="Kameraausschnitt"><option value="portrait">Porträt</option><option value="upper">Oberkörper</option></select></label><label><input id="mesh" type="checkbox"> Mesh</label><label><input id="weights" type="checkbox"> Muskeleinfluss</label><label><input id="glasses" type="checkbox"> Brille</label></div>
  <div class="telemetry"><div><span>Mesh</span><strong id="meshStat">—</strong></div><div><span>Integrität</span><strong id="integrity">—</strong></div><div><span>Bewegung</span><strong id="mode">Bereit</strong></div><div><span>Lidschlag</span><strong id="blinkAge">—</strong></div></div>
 </section>
 <div class="side">
@@ -35,5 +35,5 @@
  </section>
 </div></div>
 <footer>Technisches Facial Rig v1 · Vorläufige Illustration · 2D-Mesh mit 2.5D-Kopfbewegung</footer>
-</main><script src="js/rig.js"></script><script src="js/motor.js"></script><script src="js/renderer.js"></script><script src="js/lab.js"></script>
+</main><script src="js/rig.js?v=0.2.1"></script><script src="js/motor.js?v=0.2.1"></script><script src="js/scene.js?v=0.2.1"></script><script src="js/renderer.js?v=0.2.1"></script><script src="js/lab.js?v=0.2.1"></script>
 </body></html>
