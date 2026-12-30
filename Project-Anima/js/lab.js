@@ -72,7 +72,7 @@ $('export').onclick=async()=>{const data=JSON.stringify(motor.snapshot(performan
 $('paramList').textContent=R.definitions.map(d=>d.id+' ('+d.min+' … '+d.max+')').join(' · ');
 renderGroup();motor.setReflex($('reflex').checked,performance.now());
 function frame(now){
- const rendered=renderer.draw(motor.tick(now),{mesh:$('mesh').checked,weights:$('weights').checked,glasses:$('glasses').checked,selected});
+ const rendered=renderer.draw(motor.tick(now),{mesh:$('mesh').checked,weights:$('weights').checked,glasses:$('glasses').checked,framing:$('framing').value,selected});
  if(now-lastUI>=42){syncControls();lastUI=now;}
  if(now-lastStatus>=90&&rendered){
   $('dialogue').textContent=motor.dialogue;$('mode').textContent=motor.label;$('blinkAge').textContent=motor.lastBlink===null?'—':Math.floor(Math.max(0,now-motor.lastBlink)/1000)+' s';
