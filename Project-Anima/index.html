@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Project Anima · Facial Rig 0.2.0</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="topbar"><div><h1>Project Anima</h1><p>Development Lab <span>·</span> Facial Rig v1</p></div><div class="top-status"><span>Offline</span><strong>0.2.0</strong></div></header>
+<div class="layout">
+<section class="panel stage" aria-label="Avatar-Vorschau">
+ <div class="section-head"><div><h2>Avatar</h2><p id="backend">Renderer wird geladen …</p></div><button id="demo" class="primary">▶ Mimik-Demo</button></div>
+ <div class="canvas-wrap"><canvas id="canvas" width="600" height="700" aria-label="Animierte Anime-Figur mit deformierbarem Gesichtsmesh"></canvas><div class="dialogue" id="dialogue" aria-live="polite"></div></div>
+ <div class="viewport-controls"><label><input id="mesh" type="checkbox"> Mesh</label><label><input id="weights" type="checkbox"> Muskeleinfluss</label><label><input id="glasses" type="checkbox"> Brille</label></div>
+ <div class="telemetry"><div><span>Mesh</span><strong id="meshStat">—</strong></div><div><span>Integrität</span><strong id="integrity">—</strong></div><div><span>Bewegung</span><strong id="mode">Bereit</strong></div><div><span>Lidschlag</span><strong id="blinkAge">—</strong></div></div>
+</section>
+<div class="side">
+ <section class="panel">
+  <div class="section-head"><div><h2>Gesichtsmotorik</h2><p>40 Steuerkanäle · links/rechts getrennt</p></div><button id="reset">Neutral</button></div>
+  <div class="tabs" id="groups" aria-label="Gesichtsregionen"></div>
+  <div class="rigtools"><span id="regionLabel">Brauen</span><label><input id="linked" type="checkbox"> Beide Seiten koppeln</label></div>
+  <div id="controls" class="controls"></div>
+  <p class="hint">Links und rechts gelten aus Sicht der Figur. Einen Regler auswählen, um seinen Einflussbereich anzuzeigen.</p>
+  <div class="line"><h3>Bewegungstests</h3><div class="actions" id="presets"></div></div>
+  <div class="line local"><label><input id="reflex" type="checkbox" checked> Lokaler Blinzelreflex</label><label><input id="idle" type="checkbox"> Dezente Leerlaufbewegung</label></div>
+ </section>
+ <section class="panel interface">
+  <div class="section-head"><div><h2>Motorik-Schnittstelle</h2><p>Die gleichen Zielwerte für UI und spätere KI.</p></div></div>
+  <textarea id="command" spellcheck="false" aria-label="JSON-Bewegungsbefehle">[
+  {"set":{"browInnerLeft":40,"mouthCornerLeft":35},"ms":500},
+  {"blink":true,"ms":190},
+  {"set":{"jawOpen":35,"lipFunnel":45},"ms":350}
+]</textarea>
+  <div class="actions"><button id="run" class="primary">Ausführen</button><button id="stop">Stoppen</button><button id="export">Zustand kopieren</button></div>
+  <p id="log" role="status" class="log"></p>
+  <details><summary>JSON-Parameter und Wertebereiche</summary><p id="paramList"></p><p><code>ms</code> (50–8000), <code>set</code>, <code>blink:true</code>, optional <code>text</code>. Alte v0.1-JSON-Kanäle werden gemappt. Kein Audio, keine KI-Anbindung.</p></details>
+ </section>
+</div></div>
+<footer>Technisches Facial Rig v1 · Vorläufige Illustration · 2D-Mesh mit 2.5D-Kopfbewegung</footer>
+</main><script src="js/rig.js"></script><script src="js/motor.js"></script><script src="js/renderer.js"></script><script src="js/lab.js"></script>
+</body></html>
