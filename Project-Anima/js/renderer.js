@@ -2,7 +2,7 @@
    Lids, pupils, brows, nose and lips use the same deformation field as the skin. */
 (function(root){
 'use strict';
-const R=root.AnimaRig,W=600,H=700;
+const R=root.AnimaRig,S=root.AnimaScene,W=S.VIEWPORT.width,H=S.VIEWPORT.height;
 const clamp=R.clamp,mix=(a,b,t)=>a+(b-a)*t;
 function path(ctx,d,fill,stroke,width=1){const p=typeof d==='string'?new Path2D(d):d;if(fill){ctx.fillStyle=fill;ctx.fill(p);}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(p);}return p;}
 function ellipse(ctx,x,y,rx,ry,fill,stroke,width=1){ctx.beginPath();ctx.ellipse(x,y,Math.max(.15,rx),Math.max(.15,ry),0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
@@ -63,16 +63,18 @@ class MeshSurface{
 class Renderer{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.surface=new MeshSurface();this.lastKey='';this.lastResult=null;}
  get backend(){return this.surface.gl?'WebGL':'Canvas 2D';}
- transformHead(p){const c=this.ctx;c.translate(300,315+p.headPitch*9);c.rotate(p.headRoll*Math.PI/180);c.scale(1-Math.abs(p.headYaw)*.075,1);c.translate(-300+p.headYaw*16,-315);}
+ transformHead(p){this.ctx.transform(...S.headMatrix(p));}
  draw(input,options={}){
-  const key=JSON.stringify([input,options.mesh,options.weights,options.glasses,options.selected]);
+  const key=JSON.stringify([input,options.mesh,options.weights,options.glasses,options.selected,options.framing]);
   if(key===this.lastKey)return this.lastResult;
   this.lastKey=key;const g=R.evaluate(input),p=g.p,c=this.ctx;
   c.clearRect(0,0,W,H);
   c.fillStyle=linear(c,0,0,W,H,[[0,'#273b48'],[.5,'#182c37'],[1,'#111f2a']]);c.fillRect(0,0,W,H);
   c.fillStyle=radial(c,290,245,310,[[0,'#b0c9d125'],[.7,'#77a4b51a'],[1,'#92b4bd00']]);c.fillRect(0,0,W,H);
+  // Camera crops a larger figure; head and stationary torso are separate transforms.
+  c.save();c.transform(...S.framing(options.framing).matrix);
   c.save();this.transformHead(p);this.hairBack();c.restore();
-  this.body();
+  this.neck(g);this.body();
   c.save();this.transformHead(p);
   this.ears();c.drawImage(this.surface.draw(g.vertices),0,0);
   const boundary=R.topology.boundary.map(i=>[g.vertices[i*2],g.vertices[i*2+1]]);
@@ -82,7 +84,7 @@ class Renderer{
   if(options.glasses)this.glasses();
   this.hairFront();
   if(options.mesh||options.weights)this.debug(g,options);
-  c.restore();this.lastResult={gain:g.gain,minAreaRatio:g.minAreaRatio,backend:this.backend,vertices:R.topology.vertices.length/2,triangles:R.topology.indices.length/3,pose:R.sanitize(input)};
+  c.restore();c.restore();this.lastResult={gain:g.gain,minAreaRatio:g.minAreaRatio,backend:this.backend,vertices:R.topology.vertices.length/2,triangles:R.topology.indices.length/3,pose:R.sanitize(input)};
   return this.lastResult;
  }
  hairBack(){const c=this.ctx;
@@ -91,18 +93,28 @@ class Renderer{
   path(c,'M 451 280 Q 491 410 461 532 Q 443 560 418 570 Q 460 459 410 348Z','#60768d');
   for(const d of ['M 116 220 Q 97 365 123 512','M 140 319 Q 115 436 144 552','M 471 279 Q 485 425 446 539'])path(c,d,null,'#b7c8d050',1.7);
  }
- body(){const c=this.ctx;
+ neck(g){const c=this.ctx,m=S.headMatrix(g.p);
+  const [lx,ly]=S.mapPoint(m,g.point(254,411)),[rx,ry]=S.mapPoint(m,g.point(346,411)),[mx,my]=S.mapPoint(m,g.point(300,437));
   const skin=linear(c,242,408,361,527,[[0,'#deb2ae'],[.47,'#f4d5c4'],[1,'#e9bdb8']]);
-  path(c,'M 250 411 L 248 495 Q 229 518 204 529 L 300 603 L 397 529 Q 361 508 351 493 L 349 407Z',skin,'#bca0a6',1.5);
-  path(c,'M 251 421 Q 305 477 350 421 L 351 470 Q 307 501 249 470Z','#cd9e9b77');
-  path(c,'M 18 700 Q 25 599 77 553 Q 134 522 237 490 L 300 554 L 363 490 Q 456 522 520 553 Q 575 599 582 700Z',linear(c,40,533,530,700,[[0,'#f5f3ed'],[.37,'#e6ebe7'],[.65,'#d5e0e0'],[1,'#94aab6']]),'#a0b1bc',2);
-  path(c,'M 246 496 L 300 552 L 353 496 L 404 700 L 194 700Z',linear(c,214,520,380,700,[[0,'#698d91'],[.65,'#365969'],[1,'#29414f']]));
-  path(c,'M 232 491 L 175 522 L 216 583 L 177 602 L 258 700 L 300 552Z',linear(c,177,500,291,680,[[0,'#f8f6ef'],[1,'#d5e0e0']]),'#acbbc2',1.5);
-  path(c,'M 366 491 L 426 521 L 387 582 L 426 601 L 344 700 L 300 552Z',linear(c,310,510,425,680,[[0,'#f4f3ef'],[1,'#c3d1d6']]),'#acbbc2',1.5);
+  // The head attachment follows the jaw; the collar attachment is fixed to the torso.
+  path(c,'M '+lx+' '+ly+' C '+(lx-4)+' '+(ly+37)+' 249 475 248 495 Q 229 518 204 529 L 300 603 L 397 529 Q 361 508 352 493 C 351 470 '+(rx+4)+' '+(ry+33)+' '+rx+' '+ry+' Z',skin,'#bca0a6',1.5);
+  path(c,'M '+lx+' '+(ly+10)+' Q '+mx+' '+(my+10)+' '+rx+' '+(ry+10)+' L '+(rx-1)+' '+(ry+43)+' Q 303 490 '+(lx+1)+' '+(ly+43)+' Z','#cd9e9b77');
+ }
+ body(){const c=this.ctx,bottom=S.BODY_BOTTOM;
+  // Coat and shirt geometry deliberately continue well below the 700px portrait.
+  path(c,'M -26 '+bottom+' Q -5 858 17 711 Q 25 599 77 553 Q 134 522 237 490 L 300 554 L 363 490 Q 456 522 520 553 Q 575 599 583 711 Q 605 858 626 '+bottom+' Z',linear(c,40,533,530,950,[[0,'#f5f3ed'],[.37,'#e6ebe7'],[.65,'#d5e0e0'],[1,'#94aab6']]),'#a0b1bc',2);
+  path(c,'M 300 550 L 347 700 Q 350 868 363 '+bottom+' L 237 '+bottom+' Q 250 868 253 700Z',linear(c,214,520,380,1000,[[0,'#698d91'],[.65,'#365969'],[1,'#29414f']]));
+  path(c,'M 232 491 L 175 522 L 216 583 L 177 602 L 258 700 L 300 552Z',linear(c,177,500,291,970,[[0,'#f8f6ef'],[1,'#d5e0e0']]),'#acbbc2',1.5);
+  path(c,'M 366 491 L 426 521 L 387 582 L 426 601 L 344 700 L 300 552Z',linear(c,310,510,425,970,[[0,'#f4f3ef'],[1,'#c3d1d6']]),'#acbbc2',1.5);
   path(c,'M 209 511 Q 153 526 162 575 L 181 622 Q 192 638 207 625 L 224 599 M 391 511 Q 449 531 440 576 L 420 608',null,'#47636e',4.5);
   ellipse(c,419,617,12,12,'#71919d','#e3ebe9',3);path(c,'M 432 645 L 479 645 L 475 678 L 432 678Z','#d5e0df','#9fb3bb',1.2);
   path(c,'M 441 654 h29 M 441 661 h21 M 441 668 h25',null,'#90a4ae',1.6);
   path(c,'M 58 685 Q 69 627 104 608 M 536 685 Q 511 630 488 613',null,'#afbec766',2);
+  path(c,'M 258 700 Q 251 868 237 '+bottom+' M 344 700 Q 349 868 363 '+bottom,null,'#acbbc2',1.5);
+  // Sleeves and pocket seams are part of the virtual torso, even outside the portrait.
+  path(c,'M 102 608 Q 104 754 88 901 Q 78 1009 74 1140 M 488 613 Q 496 754 512 901 Q 522 1009 526 1140',null,'#afbec7aa',2);
+  path(c,'M 112 800 L 203 800 L 198 879 Q 160 890 120 879 Z M 397 800 L 488 800 L 480 879 Q 440 890 402 879 Z',null,'#acbbc29c',1.5);
+  path(c,'M 111 802 L 203 802 M 397 802 L 488 802',null,'#f8f8f0b0',3);
  }
  ears(){const c=this.ctx;for(const s of [-1,1]){
   const x=300+s*139;ellipse(c,x,307,27,40,linear(c,x-20,273,x+15,340,[[0,'#f1d3c4'],[1,'#d9a8aa']]),'#bda0a5',1.5);
